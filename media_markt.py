@@ -9,6 +9,7 @@ import re
 driver = webdriver.Edge()
 driver.get("https://www.mediamarkt.es/es/")
 driver.maximize_window()
+nombre = str(input('Introdue el nombre del juego (nombre sin plataforma): '))
 
 time.sleep(2)
 
@@ -18,7 +19,7 @@ cancel_cookies.click()
 time.sleep(2)
 
 busqueda = driver.find_element(by=By.ID, value='search-form')
-busqueda.send_keys('wolverine ps5')
+busqueda.send_keys(nombre)
 
 time.sleep(2)
 
