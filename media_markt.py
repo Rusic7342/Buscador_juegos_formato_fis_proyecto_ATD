@@ -68,7 +68,6 @@ for url in enlaces:
     time.sleep(2)
 
     es_juego = False
-    input()
     clasificacion = driver.find_element(by=By.CSS_SELECTOR, value = 'ol.mms-ui-fPSBzf.mms-ui-bYPztT.mms-ui-giGRiL.mms-ui-ddgOEf.mms-ui-kFYpcG.mms-ui-kFYpcb.mms-ui-hTieoa')
     niveles = clasificacion.find_elements(by=By.TAG_NAME, value = 'li')
     for nivel in niveles:
@@ -76,7 +75,7 @@ for url in enlaces:
         if 'Juegos' in nombres:
             es_juego = True
             break
-
+        
     if es_juego:
         infoprec = driver.find_element(By.CSS_SELECTOR, '[data-test~="mms-branded-price"]')
         precio = infoprec.text.split("\n")[3]
@@ -89,6 +88,7 @@ for url in enlaces:
         print(valor[0])
         print(plat)
         print(tit)
+        es_juego = False
 
 
     driver.close()
