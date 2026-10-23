@@ -76,7 +76,17 @@ for url in enlaces:
             break
 
     if es_juego:
-        print('Parte de Albert')
+        infoprec = driver.find_element(By.CSS_SELECTOR, '[data-test~="mms-branded-price"]')
+        precio = infoprec.text.split("\n")[3]
+        valor = re.findall(r"\d\d?,\d\d", precio)
+        meta = driver.find_element(By.CSS_SELECTOR, 'meta[property="og:title"]')
+        etiqueta = meta.get_attribute("content")
+        m = re.search(rf"(?P<plataforma>.*?)(?P<titulo>{re.escape(nombre)})", etiqueta, re.DOTALL)
+        plat = m.group('plataforma').strip()
+        tit = m.group('titulo')
+        print(valor[0])
+        print(plat)
+        print(tit)
 
 
     driver.close()
