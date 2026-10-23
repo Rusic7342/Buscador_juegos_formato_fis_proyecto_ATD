@@ -68,7 +68,8 @@ for url in enlaces:
     time.sleep(2)
 
     es_juego = False
-    clasificacion = driver.find_element(by=By.CSS_SELECTOR, value = 'ol.sc-f5a0e3a-1.kSgsnG')
+    input()
+    clasificacion = driver.find_element(by=By.CSS_SELECTOR, value = 'ol.mms-ui-fPSBzf.mms-ui-bYPztT.mms-ui-giGRiL.mms-ui-ddgOEf.mms-ui-kFYpcG.mms-ui-kFYpcb.mms-ui-hTieoa')
     niveles = clasificacion.find_elements(by=By.TAG_NAME, value = 'li')
     for nivel in niveles:
         nombres = nivel.find_element(by=By.TAG_NAME, value='a').text
