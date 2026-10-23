@@ -88,7 +88,6 @@ for url in enlaces:
         print(valor[0])
         print(plat)
         print(tit)
-        es_juego = False
 
 
     driver.close()
