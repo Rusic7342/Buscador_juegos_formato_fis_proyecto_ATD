@@ -29,13 +29,12 @@ sugerencia0.click()
 
 time.sleep(2)
 
-for i in range(5): # página ua lazy_loading, que no permite obtener toda la infirmación al principio
-    driver.execute_script(
-        "window.scrollBy(0, 500);"
-    )
+for i in range(7): # página ua lazy_loading, que no permite obtener toda la infirmación al principio
+    driver.execute_script("window.scrollBy(0, 700);")
+
     time.sleep(2)
-#hay que scrolear la entera para cargarla entera
-driver.execute_script("window.scrollTo(0, 0);")
+# suponemos que todos los articulos que nos interesan estan en este rango
+driver.execute_script("window.scrollTo(0, 0);") # volvemos al pricipio
 
 time.sleep(2)
 
@@ -81,13 +80,14 @@ for url in enlaces:
         precio = infoprec.text.split("\n")[3]
         valor = re.findall(r"\d\d?,\d\d", precio)
         meta = driver.find_element(By.CSS_SELECTOR, 'meta[property="og:title"]')
-        etiqueta = meta.get_attribute("content")
+        etiqueta = meta.get_attribute("content") # nombre del juego en la página
         m = re.search(rf"(?P<plataforma>.*?)(?P<titulo>{re.escape(nombre)})", etiqueta, re.DOTALL)
-        plat = m.group('plataforma').strip()
-        tit = m.group('titulo')
-        print(valor[0])
-        print(plat)
-        print(tit)
+        if m is not None:
+            plat = m.group('plataforma').strip()
+            tit = m.group('titulo')
+            print("Precio:", valor[0])
+            print("Plataforma:", plat)
+            print("Juego:", tit)
 
 
     driver.close()
