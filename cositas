@@ -1,3 +1,4 @@
 1) guardar en lista selectores anteriores para comprobar
 2) trarar excepciones (usuario lo introduce mal, no se encuentra nada...)
-3) scrolear haste le final, no por pixels
+3) no detecta las ofertas
+4) buscar detalles de la oferta sabiendo el juego y el precio (moneda inlcuida, mando ...)
