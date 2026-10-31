@@ -7,7 +7,7 @@ import re
 
 # driver = webdriver.Chrome()
 driver = webdriver.Edge()
-driver.get("https://www.mediamarkt.es/es/")
+driver.get('https://www.mediamarkt.es/es/')
 driver.maximize_window()
 nombre = str(input('Introdue el nombre del juego (nombre sin plataforma): '))
 
@@ -29,12 +29,12 @@ sugerencia0.click()
 
 time.sleep(2)
 
-for i in range(7): # página ua lazy_loading, que no permite obtener toda la infirmación al principio
-    driver.execute_script("window.scrollBy(0, 700);")
+for i in range(7): # página usa lazy_loading, que no permite obtener toda la información al principio
+    driver.execute_script('window.scrollBy(0, 700);')
 
     time.sleep(2)
-# suponemos que todos los articulos que nos interesan estan en este rango
-driver.execute_script("window.scrollTo(0, 0);") # volvemos al pricipio
+# suponemos que todos los artículos que nos interesan están en este rango
+driver.execute_script('window.scrollTo(0, 0);') # volvemos al pricipio
 
 time.sleep(2)
 
@@ -71,24 +71,27 @@ for url in enlaces:
     niveles = clasificacion.find_elements(by=By.TAG_NAME, value = 'li')
     for nivel in niveles:
         nombres = nivel.find_element(by=By.TAG_NAME, value='a').text
-        if 'Juegos' in nombres:
+        if 'Juegos' in nombres and 'mesa' not in nombres: # para que no salgan puzzles
             es_juego = True
             break
         
     if es_juego:
         infoprec = driver.find_element(By.CSS_SELECTOR, '[data-test~="mms-branded-price"]')
-        precio = infoprec.text.split("\n")[3]
-        valor = re.findall(r"\d\d?,\d\d", precio)
+        precio = infoprec.text
+        valor = re.findall(r'\d+[,.]\d{2}', precio)
         meta = driver.find_element(By.CSS_SELECTOR, 'meta[property="og:title"]')
-        etiqueta = meta.get_attribute("content") # nombre del juego en la página
-        m = re.search(rf"(?P<plataforma>.*?)(?P<titulo>{re.escape(nombre)})", etiqueta, re.DOTALL)
-        if m is not None:
-            plat = m.group('plataforma').strip()
-            tit = m.group('titulo')
-            print("Precio:", valor[0])
-            print("Plataforma:", plat)
-            print("Juego:", tit)
+        etiqueta = meta.get_attribute('content') # nombre del juego en la página
+        plataformas = ['PlayStation 5','PS5','PlayStation 4','PS4','Xbox Series X|S',
+            'Xbox Series X','Xbox One','Nintendo Switch 2','Nintendo Switch'] # xs antes de x para que tmb pueda aparecer
+        plat = 'desconocido'
+        for plataforma in plataformas: # resulta más fácil buscar si aparece alguna de éstas o no
+            if plataforma.lower() in etiqueta.lower():
+                plat = plataforma
+                break
 
+        print('Precio:', valor[0])
+        print('Plataforma:', plat)
+        print('Juego:', nombre)
 
     driver.close()
     driver.switch_to.window(pestana_actual)
