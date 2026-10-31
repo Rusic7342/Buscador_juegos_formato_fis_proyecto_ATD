@@ -29,11 +29,11 @@ sugerencia0.click()
 
 time.sleep(2)
 
-for i in range(7): # página ua lazy_loading, que no permite obtener toda la infirmación al principio
+for i in range(7): # página usa lazy_loading, que no permite obtener toda la información al principio
     driver.execute_script('window.scrollBy(0, 700);')
 
     time.sleep(2)
-# suponemos que todos los articulos que nos interesan estan en este rango
+# suponemos que todos los artículos que nos interesan están en este rango
 driver.execute_script('window.scrollTo(0, 0);') # volvemos al pricipio
 
 time.sleep(2)
@@ -84,7 +84,7 @@ for url in enlaces:
         plataformas = ['PlayStation 5','PS5','PlayStation 4','PS4','Xbox Series X|S',
             'Xbox Series X','Xbox One','Nintendo Switch 2','Nintendo Switch'] # xs antes de x para que tmb pueda aparecer
         plat = 'desconocido'
-        for plataforma in plataformas: # resulta más fácil buscar si aprece alguna de éstas o no
+        for plataforma in plataformas: # resulta más fácil buscar si aparece alguna de éstas o no
             if plataforma.lower() in etiqueta.lower():
                 plat = plataforma
                 break
