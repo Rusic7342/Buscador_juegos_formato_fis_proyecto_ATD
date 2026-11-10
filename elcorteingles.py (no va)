@@ -1,0 +1,21 @@
+driver = webdriver.Firefox()
+driver.get("https://www.elcorteingles.es/")
+driver.maximize_window()
+nombre = str(input('Introdue el nombre del juego (nombre sin plataforma): '))
+
+cancel_cookies = driver.find_element(by=By.ID, value= 'onetrust-accept-btn-handler')
+cancel_cookies.click()
+
+time.sleep(2)
+
+cancel_location = driver.find_element(by=By.ID, value= 'modal-close')
+cancel_location.click()
+
+time.sleep(2)
+
+busqueda = driver.find_element(by=By.ID, value='searchBoxBtn')
+busqueda.click()
+time.sleep(2)
+escribir = driver.find_element(by=By.ID, value='search-bar__input')
+escribir.send_keys(nombre)
+escribir.click()
