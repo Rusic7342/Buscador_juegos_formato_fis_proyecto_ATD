@@ -13,3 +13,7 @@ busqueda = driver.find_element(by=By.ID, value='twotabsearchtextbox')
 busqueda.send_keys(nombre) 
 buscar = driver.find_element(by=By.ID, value='nav-search-submit-text')
 buscar.click()
+
+filtro = driver.find_element(By.ID, value='n/599382031')
+a_fil = filtro.find_element(by=By.LINK_TEXT, value='Videojuegos')
+a_fil.click()
