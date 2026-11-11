@@ -1,6 +1,9 @@
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 import time
+import re
+
+inicio = time.time()
 
 driver = webdriver.Firefox()
 driver.get("https://www.game.es")
@@ -39,19 +42,45 @@ for checkbox in checkboxsvideoj[:3]:
     time.sleep(0.2)
     checkbox.click()
 
+resultados={}
+
 while True:
     time.sleep(0.5)
     
     for _ in range(5):
         driver.execute_script("window.scrollTo(0, document.body.scrollHeight)")
-        time.sleep(0.1)
+        time.sleep(0.2)
 
-    time.sleep(0.3)
+    time.sleep(0.5)
     
     juegos = driver.find_elements(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__card')
-    for info in juegos:
-        print(info.text)
-        print('_______')
+    for card in juegos:
+
+
+        nombre = card.find_elements(By.CSS_SELECTOR, '[class*="__title"]')
+        
+        plataforma = card.find_elements(By.CSS_SELECTOR, '[class*="allPlatforms"]')
+        
+        precio = card.find_elements(By.CSS_SELECTOR, '[class*="pricesGroup"] span')
+
+        preciohecho= [p.text for p in precio if p.text.strip()]
+
+        enlace = card.find_element(By.CSS_SELECTOR, 'a[href*="/"]')
+        href = enlace.get_attribute("href")
+
+        id_juego = re.search(r'/(\d+)$', href).group(1)
+        
+        if preciohecho == ['3,00€'] or preciohecho == ['5,00€'] or preciohecho == ['10,00€']:
+            precio = card.find_elements(By.CSS_SELECTOR, '[class*="finalPriceBlock"]')
+
+
+            texto = precio[0].text.strip().splitlines()
+            importes = re.findall(r'\d+,\d{2}€', precio[0].text)
+            preciohecho = [importes[-1]]
+            
+            
+        resultados[id_juego]=(re.sub(r"\s+", " ", nombre[0].text).strip(),plataforma[0].text, preciohecho[-1])
+
 
     time.sleep(0.5)
     
@@ -64,5 +93,14 @@ while True:
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", siguiente)
     time.sleep(0.3)
     driver.execute_script("arguments[0].click();", siguiente)
-    time.sleep(1.5)
+    time.sleep(2)
+
     
+   
+fin = time.time()
+
+tiempo_total = fin - inicio
+
+print(f"Tiempo de ejecución: {tiempo_total:.2f} segundos")
+print(len(resultados))
+print(resultados)
