@@ -87,11 +87,34 @@ for url in enlaces:
         for plataforma in plataformas: # resulta más fácil buscar si aparece alguna de éstas o no
             if plataforma.lower() in etiqueta.lower():
                 plat = plataforma
+                producto = etiqueta.replace(plataforma, '')
                 break
-
-        print('Precio:', valor[0])
-        print('Plataforma:', plat)
-        print('Juego:', nombre)
+        # había un caso muy feo 'Juego NINTENDO SWITCH 2 Assassin’s Creed Shadows (Game Key Card) | Mediamarkt' o algo así
+        producto = producto.strip()
+        producto = producto.replace('Juego', '')
+        producto = producto.replace('|', '')
+        producto = producto.split(',')[0]
+        producto = producto.replace('Mediamarkt', '')
+        producto = producto.strip()
+        producto = producto.title() # pone todo en minusc menos las primeras letras de las palabras
+        #en la versión anteriror lo comparamos palabra a palabra y perdemos 2, 4, 5, X, S si estan en el nombre de juego
+        for plataforma in plataformas: 
+            producto = re.sub(re.escape(plataforma), '', producto, flags=re.IGNORECASE)
+        producto = producto.strip()
+        nuestro = True
+        nombre_limpio = re.sub(r"['\u2019]", '', nombre.lower()) # para que no se tengan en cuenta ' y ’; sin " no funciona ya que hay una dentro y se confunde
+        producto_limpio = re.sub(r"['\u2019]", '', producto.lower()) # para que no se tengan en cuenta ' y ’
+        l_nombre = re.findall(r'\w+', nombre_limpio.lower())
+        l_producto = re.findall(r'\w+', producto_limpio.lower())
+        for n in l_nombre:
+            if n not in l_producto:
+                nuestro = False
+                break
+        if nuestro:
+            print('Precio:', valor[0])
+            print('Plataforma:', plat)
+            print('Juego:', producto)
+            print(10*'-')
 
     driver.close()
     driver.switch_to.window(pestana_actual)
