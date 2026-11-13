@@ -1,3 +1,13 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+import time
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+import re
+import requests
+from selenium.common.exceptions import NoSuchElementException, TimeoutException
+
+
 driver = webdriver.Firefox()
 driver.get("https://www.amazon.es/ref=nav_logo")
 driver.maximize_window()
