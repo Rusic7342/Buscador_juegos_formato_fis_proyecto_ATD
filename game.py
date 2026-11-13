@@ -37,9 +37,9 @@ entradavideojuegos.click()
 time.sleep(1)
 
 checkboxsvideoj = driver.find_elements(by=By.CLASS_NAME, value = 'Checkbox-module-scss-module__rWtgGW__customBox')
-time.sleep(0.2)
+time.sleep(0.4)
 for checkbox in checkboxsvideoj[:3]:
-    time.sleep(0.2)
+    time.sleep(0.4)
     checkbox.click()
 
 resultados={}
@@ -68,8 +68,11 @@ while True:
         enlace = card.find_element(By.CSS_SELECTOR, 'a[href*="/"]')
         href = enlace.get_attribute("href")
 
-        id_juego = re.search(r'/(\d+)$', href).group(1)
-        
+        try:
+            id_juego = re.search(r'/(\d+)$', href).group(1)
+        except:
+            pass
+            
         if preciohecho == ['3,00€'] or preciohecho == ['5,00€'] or preciohecho == ['10,00€']:
             precio = card.find_elements(By.CSS_SELECTOR, '[class*="finalPriceBlock"]')
 
@@ -79,10 +82,11 @@ while True:
             preciohecho = [importes[-1]]
             
             
+        
         resultados[id_juego]=(re.sub(r"\s+", " ", nombre[0].text).strip(),plataforma[0].text, preciohecho[-1])
 
 
-    time.sleep(0.5)
+    time.sleep(0.7)
     
     siguiente = driver.find_elements(by=By.CLASS_NAME, value = 'Pagination-module-scss-module__osRnkW__navButton')
     siguiente = siguiente[1]
