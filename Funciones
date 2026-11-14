@@ -1,0 +1,19 @@
+def info(): #Explicación de que métodos hay, como usarlos y que hacen
+
+def historial(): #Listar claves de cat
+
+def buscar(nombre): #Poner 3 funciones (una por página) y meter todos los juegos en una misma lista. A lo mejor vale la pena construirla como MinHeap
+
+def opciones(nombre): #Todos los juegos con ese nombre
+
+def barato(nombre, n): #Se puede hacer a uno o más?
+
+def plataforma(nombre, plataforma): #Obtener x juego de z plataforma
+
+def tienda(nombre, tienda): #Obtener x juego de y tienda
+
+def edicion(nombre, pal_clave): #Si quiere alguna edición especial ej: deluxe edition
+
+def borrar(nombre): #Borrar un juego de cat
+
+def #Identificar de algún modo un juego/variante exacto?
