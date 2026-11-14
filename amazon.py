@@ -1,12 +1,10 @@
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 import time
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
 import re
 import requests
-from selenium.common.exceptions import NoSuchElementException, TimeoutException
-
+from selenium.common.exceptions import NoSuchElementException
+from rapidfuzz import fuzz
 
 driver = webdriver.Firefox()
 driver.get("https://www.amazon.es/ref=nav_logo")
@@ -43,6 +41,17 @@ def texto(elemento, selector):
     if not encontrado: return None
     return encontrado[0].get_attribute("textContent").strip()
 
+def partir(s):
+    s = s.lower()
+    numeros = set(re.findall(r"\d+", s))
+    texto = " ".join(re.sub(r"\d+", " ", s).split())
+
+def coincide(consulta, titulo, umbral=85):
+    texto_q, nums_q = partir(consulta)
+    texto_t, nums_t = partir(titulo)
+    if not nums_q <= nums_t: return False
+    return fuzz.partial_ratio(texto_q, texto_t) >= umbral
+
 juegos = []
 
 for r in resultados:
@@ -51,7 +60,7 @@ for r in resultados:
     precio = str(texto(r, 'span.a-price span.a-offscreen'))
     precio = precio.replace("\xa0€", "")
     plataforma = str(texto(r, 'a.a-text-bold'))
-    if nombre in nombre_juego and not any(cadena in nombre_juego for cadena in ["+", "Consola", "Console", "Controller", "Mando", "Figura", "amiibo", "AMIIBO"]) and any(cadena in plataforma for cadena in ["Nintendo Switch", "PlayStation", "Xbox"]):
+    if coincide(nombre, nombre_juego) and not any(cadena in nombre_juego for cadena in ["+", "Consola", "Console", "Controller", "Mando", "Figura", "amiibo", "AMIIBO"]) and any(cadena in plataforma for cadena in ["Nintendo Switch", "PlayStation", "Xbox"]):
         juegos.append((nombre_juego, precio, plataforma))
 print(len(juegos))
 print(juegos)
