@@ -1,0 +1,15 @@
+class Juego:
+
+    def __init__(self, nombre, precio, plataforma, tienda):
+        self._name = str(nombre)
+        self._price = float(precio)
+        self._plat = str(plataforma)
+        self._shop = tienda
+        #self._sale =
+        #self._search_date =
+        #self._link =
+        #self._date_realise =
+
+    def __lt__(self, other):
+
+    def __repr__(self):
