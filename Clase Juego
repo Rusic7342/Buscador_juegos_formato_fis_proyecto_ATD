@@ -10,6 +10,6 @@ class Juego:
         #self._link =
         #self._date_realise =
 
-    def __lt__(self, other):
+    def __lt__(self, other): return self._price < other._price
 
-    def __repr__(self):
+    def __repr__(self): return self._name+" para "+self._plat+" está en "+self._tienda+" a "+str(self._price)
