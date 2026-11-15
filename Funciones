@@ -1,19 +1,40 @@
 def info(): #Explicación de que métodos hay, como usarlos y que hacen
 
 def historial(): #Listar claves de cat
+    print k for k,v in cat.items()
 
 def buscar(nombre): #Poner 3 funciones (una por página) y meter todos los juegos en una misma lista. A lo mejor vale la pena construirla como MinHeap
+    amazon = b_amazon(nombre)
+    game = b_game(nombre)
+    mediamarkt = b_mediamarkt(nombre)
+    lista = amazon + game + mediamarkt
+    mh = MinHeap(lista)
+    cat[nombre] = mh
+    print("La búsqueda se ha realizado con éxito")
+    
 
-def opciones(nombre): #Todos los juegos con ese nombre
+def opciones(nombre, plataforma=None, tienda=None, edicion=None, precio=None): #Todos los juegos con ese nombre y filtros
+    lista = cat[nombre].copy()
+    for i in range (len(cat[nombre])-1, -1, -1):
+        if plataforma is not None and cat[nombre][i]._plat != plataforma:
+            del lista[i]
+            continue
+        if tienda is not None and cat[nombre][i]._shop != plataforma:
+            del lista[i]
+            continue
+        if edicion is not None and edicion not in cat[nombre][i]._name:
+            del lista[i]
+            continue
+        if precio is not None and cat[nombre][i]._price > precio:
+            del lista[i]
+    if len(lista)>0: print(lista)
+    else: "No hay ningún juego que cumpla con los parámetros"
+        
 
 def barato(nombre, n): #Se puede hacer a uno o más?
 
-def plataforma(nombre, plataforma): #Obtener x juego de z plataforma
-
-def tienda(nombre, tienda): #Obtener x juego de y tienda
-
-def edicion(nombre, pal_clave): #Si quiere alguna edición especial ej: deluxe edition
-
 def borrar(nombre): #Borrar un juego de cat
+    cat.pop(nombre, None)
+    print("El juego se ha borrado con exito")
 
 def #Identificar de algún modo un juego/variante exacto?
