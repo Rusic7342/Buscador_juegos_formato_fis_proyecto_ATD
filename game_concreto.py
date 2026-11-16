@@ -1,0 +1,77 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys #
+import time
+import re
+
+inicio = time.time()
+
+driver = webdriver.Firefox()
+driver.get("https://www.game.es")
+driver.maximize_window()
+
+name=str(input('Introdue el nombre del juego (nombre sin plataforma): '))
+
+try:
+    aceptar = driver.find_element(by=By.ID, value="didomi-notice-agree-button")
+    aceptar.click()
+except:
+    pass
+
+buscar = driver.find_element(by=By.ID, value= 'searchInput')
+buscar.send_keys(name + Keys.ENTER)
+time.sleep(3)
+
+#______________________________________________________________
+
+for _ in range(5):
+    driver.execute_script("window.scrollTo(0, document.body.scrollHeight)")
+    time.sleep(0.2)
+
+original = driver.current_window_handle
+
+urls = []
+disponibles = list()
+time.sleep(0.2)
+elementos = driver.find_elements(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__card')
+for elemento in elementos:
+    if 'Agotado' not in elemento.text:
+        disponibles.append(elemento) #eliminar los agotados, game no siempre tiene filtros :[
+
+no_juegos = ['Merchandising', 'Libros', 'Peliculas', 'Multi Plataforma', 'PC GAMING', 'Electronica', 'Smartphone']
+
+filtrados = list()
+for disponible in disponibles:
+   if not any(no_juego in disponible.text for no_juego in no_juegos):
+        filtrados.append(disponible)
+        url = disponible.find_element(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__infoContent').get_attribute('href')
+        urls.append(url)
+
+
+adios = []
+
+for i,candidato in enumerate(filtrados):
+    enlace = urls[i]
+    driver.switch_to.new_window('tab')
+    time.sleep(1)
+    driver.get(enlace)
+    clase = driver.find_element(by=By.CLASS_NAME, value = 'ProductDetailPage-module-scss-module__vDJf9G__pdTitleInfo')
+    if 'SOFTWARE' in clase.text:
+        adios.append(candidato)
+    driver.close()
+    driver.switch_to.window(original)
+        
+for card in adios:
+    nombre = card.find_element(By.CSS_SELECTOR, '[class*="__title"]')
+    
+    print(nombre.text)
+
+fin = time.time()
+
+tiempo_total = fin - inicio
+print(len(elementos))
+print(len(urls))
+print(len(disponibles))
+print(len(filtrados))
+print(len(adios))
+print(f"Tiempo de ejecución: {tiempo_total:.2f} segundos")
