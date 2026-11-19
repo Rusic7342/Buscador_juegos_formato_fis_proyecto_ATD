@@ -23,7 +23,7 @@ buscar.send_keys(name + Keys.ENTER)
 time.sleep(3)
 
 respuestas={}
-#______________________________________________________________
+
 while True:
     for _ in range(5):
         driver.execute_script("window.scrollTo(0, document.body.scrollHeight)")
