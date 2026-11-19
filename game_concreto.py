@@ -22,6 +22,7 @@ buscar = driver.find_element(by=By.ID, value= 'searchInput')
 buscar.send_keys(name + Keys.ENTER)
 time.sleep(3)
 
+respuestas={}
 #______________________________________________________________
 while True:
     for _ in range(5):
@@ -77,27 +78,21 @@ while True:
         #nombre se puede obtener de una, plataforma se debe entrar y comprobar disponibilidad, el precio dentro tambien y la rebaja tambien, 
         rebaja = rebajados[numero]
         plat = plataformas[numero]
-        nombre = card.find_element(By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__titleRow')
+        nombre = card.find_element(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__titleRow')
     
-        precio = card.find_elements(By.CSS_SELECTOR, '[class*="pricesGroup"] span')
-    
-        preciohecho= [p.text for p in precio if p.text.strip()]
+        grupo = card.find_element(by=By.CSS_SELECTOR, value='[class*="pricesGroup"]')
+        preciohecho = re.findall(r'\d+,\d{2}€', grupo.text)
         reserva = False
         if preciohecho == ['3,00€'] or preciohecho == ['5,00€'] or preciohecho == ['10,00€']:
-                precio = card.find_elements(By.CSS_SELECTOR, '[class*="finalPriceBlock"]')
+                precio = card.find_elements(by=By.CSS_SELECTOR, value='[class*="finalPriceBlock"]')
                 importes = re.findall(r'\d+,\d{2}€', precio[0].text)
     
     
                 preciohecho = [importes[-1]]
                 reserva = True
-    
             
-        print(preciohecho[-1])
-        print(nombre.text)
-        print(plat)
-        print(reserva)
-        print(rebaja)
-        print('--------')
+        respuestas[name+str(numero)]=[nombre.text.lower(), preciohecho[-1].replace('€', ''), rebaja, plat.lower()] 
+            
     time.sleep(0.7)
     
     siguiente = driver.find_elements(by=By.CLASS_NAME, value = 'Pagination-module-scss-module__osRnkW__navButton')
@@ -116,3 +111,4 @@ fin = time.time()
 
 tiempo_total = fin - inicio
 print(f"Tiempo de ejecución: {tiempo_total:.2f} segundos")
+print(respuestas)
