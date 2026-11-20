@@ -45,6 +45,7 @@ def partir(s):
     s = s.lower()
     numeros = set(re.findall(r"\d+", s))
     texto = " ".join(re.sub(r"\d+", " ", s).split())
+    return texto, numeros
 
 def coincide(consulta, titulo, umbral=85):
     texto_q, nums_q = partir(consulta)
