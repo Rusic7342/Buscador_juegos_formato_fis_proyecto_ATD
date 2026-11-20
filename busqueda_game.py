@@ -3,8 +3,10 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys #
 import time
 import re
+import roman
 
-def b_game(name):
+
+def busqueda_game(name):
     driver = webdriver.Firefox()
     driver.get("https://www.game.es")
     driver.maximize_window()
@@ -18,9 +20,22 @@ def b_game(name):
     buscar = driver.find_element(by=By.ID, value= 'searchInput')
     buscar.send_keys(name + Keys.ENTER)
     time.sleep(3)
+
+    numeros_busqueda = []
+    for palabra in name.lower().split():
+        if palabra.isdigit():
+            numeros_busqueda.append(int(palabra))
+        else:
+            try:
+                numeros_busqueda.append(roman.fromRoman(palabra.upper()))
+            except:
+                pass
+
+    plataformas_titulo = ['nintendo switch 2', 'nintendo switch', 'playstation 5', 'playstation 4','ps5', 'ps4', 'xbox series x|s', 'xbox series x', 'xbox series s','xbox one x', 'xbox one', 'xbox 360', 'playstation 3', 'ps3', 'ps2', 'wii u', '3ds', 'ps vita', 'meta quest 2/3', 'switch 2', 'xbox series x/s']
+
     
     respuestas={}
-    #______________________________________________________________
+    identificador = 0 
     while True:
         for _ in range(5):
             driver.execute_script("window.scrollTo(0, document.body.scrollHeight)")
@@ -62,20 +77,39 @@ def b_game(name):
                 plataforma = activo.text
                 plataformas.append(plataforma)
                 rebaja = False
+                time.sleep(0.2)
                 caja = driver.find_element(by=By.CLASS_NAME, value='BecoBar-module-scss-module__CqWdeq__priceRow')
                 if '%' in list(caja.text):
                     rebaja =True
                 rebajados.append(rebaja)
                     
             driver.close()
-            driver.switch_to.window(original)
-                
+            driver.switch_to.window(original)   
         for numero, card in enumerate(adios):
         
             #nombre se puede obtener de una, plataforma se debe entrar y comprobar disponibilidad, el precio dentro tambien y la rebaja tambien, 
             rebaja = rebajados[numero]
             plat = plataformas[numero]
             nombre = card.find_element(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__titleRow')
+            nombre_final = nombre.text.lower()
+            nombre_limpio = nombre_final
+            for p in plataformas_titulo:
+                nombre_limpio = nombre_limpio.replace(p, '')
+            
+            for palabra in nombre_limpio.split():
+                numero_titulo = None
+                if palabra.isdigit():
+                    numero_titulo = int(palabra)
+                elif palabra != 'i':
+                    try:
+                        numero_titulo = roman.fromRoman(palabra.upper())
+                        if numero_titulo > 30:
+                            numero_titulo = None
+                    except roman.InvalidRomanNumeralError:
+                        pass
+                if numero_titulo is not None and numero_titulo not in numeros_busqueda:
+                    nombre_final = None
+                    break
         
             grupo = card.find_element(by=By.CSS_SELECTOR, value='[class*="pricesGroup"]')
             preciohecho = re.findall(r'\d+,\d{2}€', grupo.text)
@@ -87,12 +121,15 @@ def b_game(name):
         
                     preciohecho = [importes[-1]]
                     reserva = True
+            if nombre_final is not None:    
+                respuestas[name+str(identificador)]=[nombre_final, preciohecho[-1].replace('€', ''), rebaja, plat.lower()] 
+                identificador +=1
                 
-            respuestas[name+str(numero)]=[nombre.text.lower(), preciohecho[-1].replace('€', ''), rebaja, plat.lower()] 
-                
-        time.sleep(0.7)
+        time.sleep(0.2)
         
         siguiente = driver.find_elements(by=By.CLASS_NAME, value = 'Pagination-module-scss-module__osRnkW__navButton')
+        if len(siguiente) <= 1:
+            break
         siguiente = siguiente[1]
         
         if siguiente.get_attribute("disabled") is not None:
@@ -101,7 +138,7 @@ def b_game(name):
         driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", siguiente)
         time.sleep(0.3)
         driver.execute_script("arguments[0].click();", siguiente)
-        time.sleep(2)
+        time.sleep(0.2)
     driver.close()
     return respuestas
-b_game('assassins creed shadows')
+print(busqueda_game('assassins creed shadows'))
