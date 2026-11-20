@@ -151,8 +151,8 @@ def busqueda_media_merkt(nombre):
         driver.close()
         driver.switch_to.window(pestana_actual)
 
-    input()
+    # input()
     driver.quit()
     return resultado
 
-print(busqueda_media_merkt('assassins creed shadows'))
+print(busqueda_media_merkt('marvel wolverine'.lower()))
