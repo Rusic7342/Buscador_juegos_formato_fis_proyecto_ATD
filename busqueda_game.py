@@ -4,7 +4,7 @@ from selenium.webdriver.common.keys import Keys #
 import time
 import re
 
-def busqueda_game(name):
+def b_game(name):
     driver = webdriver.Firefox()
     driver.get("https://www.game.es")
     driver.maximize_window()
@@ -104,4 +104,4 @@ def busqueda_game(name):
         time.sleep(2)
     driver.close()
     return respuestas
-busqueda_game('assassins creed shadows')
+b_game('assassins creed shadows')
