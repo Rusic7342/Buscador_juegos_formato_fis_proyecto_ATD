@@ -1,20 +1,26 @@
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+from class_juego import Juego
 
 import time
 import re
 
-def busqueda_media_merkt(nombre):
+def busqueda_media_markt(nombre):
     """
     Este método busca el juego que pide el usuarion en página https://www.mediamarkt.es/es/
-    obtiene nombre de juego a buscar (string) y devuelve un diccionario donde 
+    obtiene nombre de juego a buscar (string) y devuelve una lista donde cada objeto es de tipo Juego
+    que gurda nombre (str), precio (float), es_descuento (bool), plataforma (str), url (str), tienda (str)
+    y es mediamarkt siempre
 
-    Priero lo que hace (después de maximizar la ventana y aceptar cookies) es introducir el nombre
+    Primero lo que hace (después de maximizar la ventana y aceptar cookies) es introducir el nombre para buscar, 
+    luego elige la primera sugerencia y escrolea la página para cargar los resultados (utiliza lazy-loading
+    y no es posible obtener todos los urls a la vez, luego entra en cada producto y detecta, primero, si es juego o no, segundo,
+    si es juego de  interés para el usuario o no. También saca la información necesaria de la página
     """
     driver = webdriver.Edge()
     driver.get('https://www.mediamarkt.es/es/')
     driver.maximize_window()
-    resultado = dict()
+    resultado = list()
 
     time.sleep(2)
 
@@ -60,8 +66,6 @@ def busqueda_media_merkt(nombre):
 
     pestana_actual = driver.current_window_handle
 
-    count = 0
-
     for url in enlaces_de_articulos:
         time.sleep(2)
 
@@ -75,7 +79,7 @@ def busqueda_media_merkt(nombre):
 
         """
         en este bloque estamos comprobando que producto/articulo que hemos encontrado
-        efectivamente es videojuego
+        efectivamente es videojuego; hay que entrar en cada página para comprabar que el artículo de interés para el usuario
         """
         es_videojuego = False
         clasificacion = driver.find_element(by=By.CSS_SELECTOR, 
@@ -83,7 +87,7 @@ def busqueda_media_merkt(nombre):
         sub_clases = clasificacion.find_elements(by=By.TAG_NAME, value = 'li')
         for nivel in sub_clases:
             nombre_nivel = nivel.find_element(by=By.TAG_NAME, value='a').text
-            if 'Juegos' in nombre_nivel and 'mesa' not in nombre_nivel: # para que no salgan puzzles
+            if 'Juegos' in nombre_nivel and 'mesa' not in nombre_nivel and 'construcción' not in nombre_nivel: # para que no salgan puzzles o lego
                 es_videojuego = True
                 break
             
@@ -101,7 +105,8 @@ def busqueda_media_merkt(nombre):
             lista_de_plataformas_posibles = ['PlayStation 5','PS5','PlayStation 4','PS4','Xbox Series X|S',
                 'Xbox Series X','Xbox One','Nintendo Switch 2','Nintendo Switch'] # xs antes de x para que tmb pueda aparecer
             plataforma = 'desconocido'
-            for plt in lista_de_plataformas_posibles: # resulta más fácil buscar si aparece alguna de éstas o no
+            producto = etiqueta #por si acaso no se encuentra nada, pero simpre hay algo
+            for plt in lista_de_plataformas_posibles: # resulta más fácil buscar si aparece alguna de éstas o no que crear un patrón
                 if plt.lower() in etiqueta.lower():
                     plataforma = plt
                     producto = etiqueta.replace(plt, '')
@@ -131,20 +136,40 @@ def busqueda_media_merkt(nombre):
             """
             Ahora tenemos que comprobar que el juego econtrado es el juego que ha pedido el usuario
             """
-            nuestro = True
-            nombre_limpio_de_input = re.sub(r"['\u2019]", '', nombre.lower()) # para que no se tengan en cuenta ' y ’; sin " no funciona ya que hay una dentro y se confunde
-            producto_limpio_en_pagina = re.sub(r"['\u2019]", '', producto.lower()) # para que no se tengan en cuenta ' y ’
+            nuestro = False # suponemos que el erticulo no es el que toca
+
+            # para que no se tengan en cuenta ' y ’; sin " no funciona ya que hay una dentro y se confunde
+            nombre_limpio_de_input = re.sub(r"['\u2019]", '', nombre.lower()) 
+            # para que no se tengan en cuenta ' y ’
+            producto_limpio_en_pagina = re.sub(r"['\u2019]", '', producto.lower())
+            
             lista_pal_nombre_limpio = re.findall(r'\w+', nombre_limpio_de_input.lower())
             lista_pal_producto_limpio = re.findall(r'\w+', producto_limpio_en_pagina.lower())
-            for n in lista_pal_nombre_limpio:
-                if n not in lista_pal_producto_limpio:
-                    nuestro = False
-                    break
             
+            # calcula las posiciones donde puede empezar el nobre del juego a buscar y +1 ya que in range() no coge el último
+            # si antes del nombre_juego viene nombre_compañía lo detecta ya que Rockstar RDR2 y RDR2 es lo mismo  
+            for i in range(len(lista_pal_producto_limpio) - len(lista_pal_nombre_limpio) + 1):
+                
+                # si las palabras del juego aparecen consecutivamente y en el mismo orden dentro del nombre del producto
+                if lista_pal_producto_limpio[i:(i + len(lista_pal_nombre_limpio))] == lista_pal_nombre_limpio:
+                    
+                    # calculamos la seguiente posición y vemos que no hay ningún número adicional
+                    siguiente = i + len(lista_pal_nombre_limpio)
+                    if siguiente < len(lista_pal_producto_limpio): # esta dentro del rango
+                        # detecta que no viene ningun digito ya que puede ser otro juego
+                        if lista_pal_producto_limpio[siguiente].isdigit() \
+                            and not any(s.isdigit() for s in lista_pal_nombre_limpio):
+                            # si viene un número y no hay ningún número en input
+                            break # entonces no es el nuestro
+                    nuestro = True
+                    break
+
+            # quitamos el productos que contienen varias juegos separados por +, & o /
+            if re.search(r'[+&/]', producto):
+                nuestro = False
             if nuestro:
-                clave = nombre_limpio_de_input+str(count)
-                count += 1
-                resultado[clave] = [producto_limpio_en_pagina, valor[0], es_oferta, plataforma]
+                resultado_inertmedio = Juego(producto_limpio_en_pagina, valor[0], es_oferta, plataforma, url, 'mediamarkt')
+                resultado.append(resultado_inertmedio)
                 # print(f'{clave} : {resultado[clave]}')
                 # print(10*'-')
 
@@ -155,4 +180,4 @@ def busqueda_media_merkt(nombre):
     driver.quit()
     return resultado
 
-print(busqueda_media_merkt('marvel wolverine'.lower()))
+# print(busqueda_media_markt('red dead redemption 2'.lower()))

@@ -1,9 +1,4 @@
 media markt:
     1) guardar en lista selectores anteriores para comprobar
     2) trarar excepciones (usuario lo introduce mal, no se encuentra nada...)
-    3) no detecta las ofertas (DETECTA)
-    4) que hacemos con claves????
     5) acabar comentarios de la función
-    
-    6) quitar opciones con más de un juego
-    7) si juego tiene varios partes para que devuelva solo el nuestro
