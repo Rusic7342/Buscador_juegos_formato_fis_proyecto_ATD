@@ -62,14 +62,18 @@ while True:
         nombre_juego = texto(r, '[data-cy="title-recipe"] a')
         precio = texto(r, 'span.a-price span.a-offscreen')
         plataforma = texto(r, 'a.a-text-bold')
+        oferta = bool(r.find_elements(By.CSS_SELECTOR, 'span.a-badge[data-a-badge-type="deal"]'))
         if not (nombre_juego and precio and plataforma): continue
         precio = precio.replace("\xa0€", "")
-        if coincide(nombre, nombre_juego) and not any(cadena in nombre_juego for cadena in ["+", "Código de descarga", "Consola", "Console", "Controller", "Mando", "Figura", "amiibo", "AMIIBO"]) and any(cadena in plataforma for cadena in ["Nintendo Switch", "PlayStation", "Xbox"]):
-            juegos.append((nombre_juego, precio, plataforma))
+        if coincide(nombre, nombre_juego) and not any(cadena in nombre_juego.lower() for cadena in ["+", "código de descarga", "consola", "console", "controller", "mando", "figura", "amiibo"]) and any(cadena in plataforma.lower() for cadena in ["nintendo switch", "playstation", "xbox"]):
+            juegos.append((nombre_juego, precio, plataforma, oferta))
     if len(vistos) == antes:break
     siguiente = driver.find_elements(By.CSS_SELECTOR, "a.s-pagination-next")
     if not siguiente: break                                  
     driver.get(siguiente[0].get_attribute("href"))
+
+print(len(juegos))
+print(juegos)
 
 print(len(juegos))
 print(juegos)
