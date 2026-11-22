@@ -31,7 +31,8 @@ def busqueda_game(name):
             except:
                 pass
 
-    plataformas_titulo = ['nintendo switch 2', 'nintendo switch', 'playstation 5', 'playstation 4','ps5', 'ps4', 'xbox series x|s', 'xbox series x', 'xbox series s','xbox one x', 'xbox one', 'xbox 360', 'playstation 3', 'ps3', 'ps2', 'wii u', '3ds', 'ps vita', 'meta quest 2/3', 'switch 2', 'xbox series x/s']
+    plataformas_titulo = ['nintendo switch 2', 'nintendo switch', 'playstation 5', 'playstation 4','ps5', 'ps4', 'xbox series x|s', 'xbox series x', 'xbox series s','xbox one x',
+                          'xbox one', 'xbox 360', 'playstation 3', 'ps3', 'ps2', 'wii u', '3ds', 'ps vita', 'meta quest 2/3', 'switch 2', 'xbox series x/s']
 
     
     respuestas={}
@@ -87,7 +88,6 @@ def busqueda_game(name):
             driver.switch_to.window(original)   
         for numero, card in enumerate(adios):
         
-            #nombre se puede obtener de una, plataforma se debe entrar y comprobar disponibilidad, el precio dentro tambien y la rebaja tambien, 
             rebaja = rebajados[numero]
             plat = plataformas[numero]
             nombre = card.find_element(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__titleRow')
