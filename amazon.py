@@ -19,7 +19,7 @@ def amazon(nombre):
      cancel_cookies.click()
  except NoSuchElementException:
      pass
- time.sleep(2)
+     
  filtro = driver.find_element(by=By.ID, value='searchDropdownBox')
  opcion = filtro.find_element(By.CSS_SELECTOR, 'option[value="search-alias=videogames"]')
  opcion.click()
@@ -28,12 +28,13 @@ def amazon(nombre):
  buscar = driver.find_element(by=By.ID, value='nav-search-submit-text')
  buscar.click()
 
- ## Inicio del código generado por IA ##
+ 
  def texto(elemento, selector):
      encontrado = elemento.find_elements(By.CSS_SELECTOR, selector)
      if not encontrado: return None
      return encontrado[0].get_attribute("textContent").strip()
-
+     
+ ## Inicio del código generado por IA ##
  def partir(s):
      s = s.lower()
      numeros = set(re.findall(r"\d+", s))
@@ -76,6 +77,3 @@ def amazon(nombre):
      if not siguiente: break                                  
      driver.get(siguiente[0].get_attribute("href"))
  return juegos
-
-print(len(juegos))
-print(juegos)
