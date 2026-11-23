@@ -122,7 +122,7 @@ def busqueda_game(name):
                     preciohecho = [importes[-1]]
                     reserva = True
             if nombre_final is not None:    
-                respuestas[name+str(identificador)]=[nombre_final, preciohecho[-1].replace('€', ''), rebaja, plat.lower()] 
+                respuestas[name+str(identificador)]=[nombre_final, preciohecho[-1].replace('€', ''), rebaja, plat.lower(),enlace_amedias] 
                 identificador +=1
                 
         time.sleep(0.2)
