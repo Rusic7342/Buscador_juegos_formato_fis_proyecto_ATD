@@ -1,3 +1,7 @@
+from media_markt import busqueda_media_markt
+from amazon import busqueda_amazon
+from game import busqueda_game
+
 busquedas = dict()
 
 juego_a_buscar = str(input('Introduce el nombre del juego (sin plataforma): '))
