@@ -76,4 +76,6 @@ def amazon(nombre):
      siguiente = driver.find_elements(By.CSS_SELECTOR, "a.s-pagination-next")
      if not siguiente: break                                  
      driver.get(siguiente[0].get_attribute("href"))
+ driver.close()
+ driver.quit()
  return juegos
