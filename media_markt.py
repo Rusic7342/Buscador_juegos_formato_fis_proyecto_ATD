@@ -1,7 +1,6 @@
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from class_juego import Juego
-
 import time
 import re
 
