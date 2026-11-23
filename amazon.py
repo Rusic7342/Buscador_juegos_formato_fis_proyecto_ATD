@@ -6,7 +6,7 @@ import requests
 from selenium.common.exceptions import NoSuchElementException
 from rapidfuzz import fuzz
 
-def amazon(nombre):
+def busqueda_amazon(nombre):
 
  driver = webdriver.Firefox()
  driver.get("https://www.amazon.es/ref=nav_logo")
