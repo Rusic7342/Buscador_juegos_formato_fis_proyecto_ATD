@@ -4,6 +4,7 @@ from selenium.webdriver.common.keys import Keys #
 import time
 import re
 import roman
+from class_juego import Juego
 
 
 def busqueda_game(name):
@@ -35,8 +36,7 @@ def busqueda_game(name):
                           'xbox one', 'xbox 360', 'playstation 3', 'ps3', 'ps2', 'wii u', '3ds', 'ps vita', 'meta quest 2/3', 'switch 2', 'xbox series x/s']
 
     
-    respuestas={}
-    identificador = 0 
+    respuestas=[]
     while True:
         for _ in range(5):
             driver.execute_script("window.scrollTo(0, document.body.scrollHeight)")
@@ -121,9 +121,9 @@ def busqueda_game(name):
         
                     preciohecho = [importes[-1]]
                     reserva = True
-            if nombre_final is not None:    
-                respuestas[name+str(identificador)]=[nombre_final, preciohecho[-1].replace('€', ''), rebaja, plat.lower(),enlace_amedias] 
-                identificador +=1
+            if nombre_final is not None:  
+                objeto=Juego(nombre_final, preciohecho[-1].replace('€', ''),rebaja , plat.lower(), enlace_amedias, 'game')
+                respuestas.append(objeto)
                 
         time.sleep(0.2)
         
