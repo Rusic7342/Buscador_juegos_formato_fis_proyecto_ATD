@@ -20,7 +20,7 @@ class Juego:
 
 busquedas = dict()
 from media_markt import busqueda_media_markt
-# from amazon import busqueda_amazon
+from amazon import busqueda_amazon
 from game import busqueda_game
 
 while True:
