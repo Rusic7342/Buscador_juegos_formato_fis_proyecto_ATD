@@ -174,8 +174,6 @@ def busqueda_media_markt(nombre):
             if nuestro:
                 resultado_inertmedio = Juego(producto_limpio_en_pagina, valor[0], es_oferta, plataforma, url, 'mediamarkt')
                 resultado.append(resultado_inertmedio)
-                resultado_inertmedio = Juego(producto_limpio_en_pagina, valor[0], es_oferta, plataforma, url, 'mediamarkt')
-                resultado.append(resultado_inertmedio)
                 # print(f'{clave} : {resultado[clave]}')
                 # print(10*'-')
 
@@ -185,5 +183,6 @@ def busqueda_media_markt(nombre):
     # input()
     driver.quit()
     return resultado
+
 
 # print(busqueda_media_markt('red dead redemption 2'.lower()))
