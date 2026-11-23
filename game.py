@@ -87,7 +87,7 @@ def busqueda_game(name):
             driver.close()
             driver.switch_to.window(original)   
         for numero, card in enumerate(adios):
-        
+            enlace_amedias = card.find_element(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__infoContent').get_attribute('href')
             rebaja = rebajados[numero]
             plat = plataformas[numero]
             nombre = card.find_element(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__titleRow')
