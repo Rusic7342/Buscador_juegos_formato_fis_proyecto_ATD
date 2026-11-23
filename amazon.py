@@ -5,6 +5,7 @@ import re
 import requests
 from selenium.common.exceptions import NoSuchElementException
 from rapidfuzz import fuzz
+from class_juego import Juego
 
 def busqueda_amazon(nombre):
 
@@ -71,7 +72,7 @@ def busqueda_amazon(nombre):
          if not (nombre_juego and precio and plataforma): continue
          precio = precio.replace("\xa0€", "")
          if coincide(nombre, nombre_juego) and not any(cadena in nombre_juego.lower() for cadena in ["+", "&", "/", "código de descarga", "consola", "console", "controller", "mando", "figura", "amiibo"]) and any(cadena in plataforma.lower() for cadena in ["nintendo switch", "playstation", "xbox"]):
-             juegos.append((nombre_juego, precio, plataforma, oferta, url))
+             juegos.append(Juego(nombre_juego, precio, plataforma, oferta, url))
      if len(vistos) == antes:break
      siguiente = driver.find_elements(By.CSS_SELECTOR, "a.s-pagination-next")
      if not siguiente: break                                  
