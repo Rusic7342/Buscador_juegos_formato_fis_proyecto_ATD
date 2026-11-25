@@ -2,6 +2,7 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 import time
 import re
+from selenium.webdriver.common.keys import Keys
 ini = time.time()
 def busqueda_media_markt(nombre):
     """
@@ -20,37 +21,30 @@ def busqueda_media_markt(nombre):
     driver.maximize_window()
     resultado = list()
 
-    time.sleep(1)
+    time.sleep(1.5)
 
     cancel_cookies = driver.find_element(by=By.ID, value= 'pwa-consent-layer-deny-all-button')
     cancel_cookies.click()
 
-    time.sleep(0.5)#####
-    
+    time.sleep(0.5)
 
     busqueda = driver.find_element(by=By.ID, value='search-form')
-    busqueda.send_keys(nombre)
-
-    time.sleep(1)
-
-    sugerencia0 = driver.find_element(by=By.ID, value = 'popup-list-item-0')
-    sugerencia0.click()
+    busqueda.send_keys(nombre+Keys.ENTER)
+    
     # nos quedamos con la primera opción ya que suponemos que usuario intruce bien el nemobre
 
     time.sleep(2)
 
     for i in range(4): # página usa lazy_loading, que no permite obtener toda la información al principio
         driver.execute_script("window.scrollBy(0,1000)")
-
         time.sleep(0.2)
     # suponemos que todos los artículos que nos interesan están en este rango
-    driver.execute_script('window.scrollTo(0, 0);') # volvemos al pricipio
+    #driver.execute_script('window.scrollTo(0, 0);') # volvemos al pricipio
 
-    time.sleep(1)
+    time.sleep(0.2)
 
     seccion_articulos = driver.find_element(by=By.ID, value = 'mms-search-productlist')
 
-    time.sleep(1)
 
     lista_de_articulos = seccion_articulos.find_elements(by=By.TAG_NAME, value = 'li')
     enlaces_de_articulos = list()
@@ -66,15 +60,14 @@ def busqueda_media_markt(nombre):
     pestana_actual = driver.current_window_handle
 
     for url in enlaces_de_articulos:
-        time.sleep(1)
+        time.sleep(0.5)
 
         driver.switch_to.new_window('tab')
 
-        time.sleep(1)
+        time.sleep(0.5)
 
         driver.get(url)
 
-        time.sleep(1)
 
         """
         en este bloque estamos comprobando que producto/articulo que hemos encontrado
