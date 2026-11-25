@@ -25,7 +25,8 @@ def busqueda_media_markt(nombre):
     cancel_cookies = driver.find_element(by=By.ID, value= 'pwa-consent-layer-deny-all-button')
     cancel_cookies.click()
 
-    time.sleep(0.5)
+    time.sleep(0.5)#####
+    
 
     busqueda = driver.find_element(by=By.ID, value='search-form')
     busqueda.send_keys(nombre)
