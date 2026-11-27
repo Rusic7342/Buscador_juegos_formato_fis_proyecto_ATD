@@ -1,17 +1,7 @@
 def info(): #Explicación de que métodos hay, como usarlos y que hacen
 
 def historial(): #Listar claves de cat
-    print k for k,v in cat.items()
-
-def buscar(nombre): #Poner 3 funciones (una por página) y meter todos los juegos en una misma lista. A lo mejor vale la pena construirla como MinHeap
-    amazon = b_amazon(nombre)
-    game = b_game(nombre)
-    mediamarkt = b_mediamarkt(nombre)
-    lista = amazon + game + mediamarkt
-    mh = MinHeap(lista)
-    cat[nombre] = mh
-    print("La búsqueda se ha realizado con éxito")
-    
+    print(k) for k in cat
 
 def opciones(nombre, plataforma=None, tienda=None, edicion=None, precio=None): #Todos los juegos con ese nombre y filtros
     lista = cat[nombre].copy()
