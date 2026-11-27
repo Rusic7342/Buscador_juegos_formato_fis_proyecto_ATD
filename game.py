@@ -35,7 +35,7 @@ def busqueda_game(name):
     plataformas_titulo = ['nintendo switch 2', 'nintendo switch', 'playstation 5', 'playstation 4','ps5', 'ps4', 'xbox series x|s', 'xbox series x', 'xbox series s','xbox one x',
                           'xbox one', 'xbox 360', 'playstation 3', 'ps3', 'ps2', 'wii u', '3ds', 'ps vita', 'meta quest 2/3', 'switch 2', 'xbox series x/s']
 
-    
+    control_agotados = 0
     respuestas=[]
     while True:
         for _ in range(5):
@@ -51,6 +51,8 @@ def busqueda_game(name):
         for elemento in elementos:
             if 'Agotado' not in elemento.text:
                 disponibles.append(elemento) #eliminar los agotados, game no siempre tiene filtros :[
+            else:
+                control_agotados += 1
         
         no_juegos = ['Merchandising', 'Libros', 'Peliculas', 'Multi Plataforma', 'PC GAMING', 'Electronica', 'Smartphone']
         #categorias de GAME de elementos que 100% no son juegos
@@ -128,6 +130,8 @@ def busqueda_game(name):
         time.sleep(0.2)
         
         siguiente = driver.find_elements(by=By.CLASS_NAME, value = 'Pagination-module-scss-module__osRnkW__navButton')
+        if control_agotados >= 1:
+            break
         if len(siguiente) <= 1:
             break
         siguiente = siguiente[1]
