@@ -3,7 +3,8 @@ from selenium.webdriver.common.by import By
 import time
 import re
 from selenium.webdriver.common.keys import Keys
-ini = time.time()
+from class_juego import Juego
+
 def busqueda_media_markt(nombre):
     """
     Este método busca el juego que pide el usuarion en página https://www.mediamarkt.es/es/
@@ -37,7 +38,7 @@ def busqueda_media_markt(nombre):
 
     for i in range(6): # página usa lazy_loading, que no permite obtener toda la información al principio
         driver.execute_script("window.scrollBy(0,1000)")
-        time.sleep(3)
+        time.sleep(0.2)
     # suponemos que todos los artículos que nos interesan están en este rango
     #driver.execute_script('window.scrollTo(0, 0);') # volvemos al pricipio
 
@@ -81,8 +82,8 @@ def busqueda_media_markt(nombre):
             for plt in lista_de_plataformas_posibles: 
                 productoname = re.sub(re.escape(plt), '', productoname, flags=re.IGNORECASE)
             productoname = productoname.strip()
+            productoname = productoname.strip('- ').strip()
             
-            print(productoname)
             # para que no se tengan en cuenta ' y ’; sin " no funciona ya que hay una dentro y se confunde
             nombre_limpio_de_input = re.sub(r"['\u2019]", '', nombre.lower()) 
             # para que no se tengan en cuenta ' y ’
@@ -108,8 +109,8 @@ def busqueda_media_markt(nombre):
                             break # entonces no es el nuestro
                     nuestro = True
                     break
-        except Exception as e:      # <- en vez de "except:"
-            print('Error:', e)      # <- en vez de "pass"
+        except:
+            pass
 
         # quitamos el productos que contienen varias juegos separados por +, & o /
         if re.search(r'[+&/]', productoname):
@@ -131,7 +132,7 @@ def busqueda_media_markt(nombre):
     pestana_actual = driver.current_window_handle
 
     #for url in enlaces_de_articulos:
-    for url, producto_limpio_en_pagina in zip(enlaces_de_articulos, nombres_de_articulos):   # <- AÑADIR
+    for url, producto_limpio_en_pagina in zip(enlaces_de_articulos, nombres_de_articulos):
         time.sleep(0.5)
 
         driver.switch_to.new_window('tab')
@@ -194,10 +195,7 @@ def busqueda_media_markt(nombre):
         driver.switch_to.window(pestana_actual)
 
     # input()
-    #driver.quit()
-    print(len(resultado))
-    print('------')
+    driver.quit()
     return resultado
 
-print(busqueda_media_markt('monster hunter wilds'))
-print(time.time()-ini)
+#print(busqueda_media_markt('monster hunter wilds'))
