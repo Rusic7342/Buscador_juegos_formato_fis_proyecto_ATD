@@ -22,7 +22,7 @@ def busqueda_media_markt(nombre):
     driver.maximize_window()
     resultado = list()
 
-    time.sleep(1.5)
+    time.sleep(2)
 
     cancel_cookies = driver.find_element(by=By.ID, value= 'pwa-consent-layer-deny-all-button')
     cancel_cookies.click()
@@ -185,44 +185,9 @@ def busqueda_media_markt(nombre):
             """
             Ahora tenemos que comprobar que el juego econtrado es el juego que ha pedido el usuario
             """
-            nuestro = False # suponemos que el erticulo no es el que toca
-
-            # para que no se tengan en cuenta ' y ’; sin " no funciona ya que hay una dentro y se confunde
-            nombre_limpio_de_input = re.sub(r"['\u2019]", '', nombre.lower()) 
-            # para que no se tengan en cuenta ' y ’
-            producto_limpio_en_pagina = re.sub(r"['\u2019]", '', producto.lower())
-            
-            lista_pal_nombre_limpio = re.findall(r'\w+', nombre_limpio_de_input.lower())
-            lista_pal_producto_limpio = re.findall(r'\w+', producto_limpio_en_pagina.lower())
-            
-            # calcula las posiciones donde puede empezar el nobre del juego a buscar y +1 ya que in range() no coge el último
-            # si antes del nombre_juego viene nombre_compañía lo detecta ya que Rockstar RDR2 y RDR2 es lo mismo  
-            for i in range(len(lista_pal_producto_limpio) - len(lista_pal_nombre_limpio) + 1):
-                
-                # si las palabras del juego aparecen consecutivamente y en el mismo orden dentro del nombre del producto
-                if lista_pal_producto_limpio[i:(i + len(lista_pal_nombre_limpio))] == lista_pal_nombre_limpio:
-                    
-                    # calculamos la seguiente posición y vemos que no hay ningún número adicional
-                    siguiente = i + len(lista_pal_nombre_limpio)
-                    if siguiente < len(lista_pal_producto_limpio): # esta dentro del rango
-                        # detecta que no viene ningun digito ya que puede ser otro juego
-                        if lista_pal_producto_limpio[siguiente].isdigit() \
-                            and not any(s.isdigit() for s in lista_pal_nombre_limpio):
-                            # si viene un número y no hay ningún número en input
-                            break # entonces no es el nuestro
-                    nuestro = True
-                    break
-
-            # quitamos el productos que contienen varias juegos separados por +, & o /
-            if re.search(r'[+&/]', producto):
-                nuestro = False
-
-            # quitamos el productos que contienen varias juegos separados por +, & o /
-            if re.search(r'[+&/]', producto):
-                nuestro = False
-            if nuestro:
-                resultado_inertmedio = Juego(producto_limpio_en_pagina, valor[0], es_oferta, plataforma, url, 'mediamarkt')
-                resultado.append(resultado_inertmedio)
+            #if nuestro:
+            resultado_inertmedio = Juego(producto_limpio_en_pagina, valor[0], es_oferta, plataforma, url, 'mediamarkt')
+            resultado.append(resultado_inertmedio)
                 # print(f'{clave} : {resultado[clave]}')
                 # print(10*'-')
 
