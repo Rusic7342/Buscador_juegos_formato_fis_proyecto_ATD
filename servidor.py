@@ -8,6 +8,7 @@ socket_servidor.bind(('', 200))
 socket_servidor.listen()
 print('Servidor TCP is ready to receive')
 busquedas = dict()
+busquedas = dict()
 
 # envia un JSON
 while True:

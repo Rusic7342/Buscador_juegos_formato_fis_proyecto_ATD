@@ -76,7 +76,7 @@ def busqueda_game(name):
             clase = driver.find_element(by=By.CLASS_NAME, value = 'ProductDetailPage-module-scss-module__vDJf9G__pdTitleInfo')
             if 'SOFTWARE' in clase.text:
                 adios.append(candidato)
-                activo = driver.find_element(By.CSS_SELECTOR, 'a[class*="fastCard"][aria-current="page"]')
+                activo = driver.find_element(By.CSS_SELECTOR, 'a[class*="fastCard"][aria-current="page"]') #Línea generada por IA
                 plataforma = activo.text
                 plataformas.append(plataforma)
                 rebaja = False
@@ -113,11 +113,11 @@ def busqueda_game(name):
                     nombre_final = None
                     break
         
-            grupo = card.find_element(by=By.CSS_SELECTOR, value='[class*="pricesGroup"]')
+            grupo = card.find_element(by=By.CSS_SELECTOR, value='[class*="pricesGroup"]') #Línea generada por IA
             preciohecho = re.findall(r'\d+,\d{2}€', grupo.text)
             reserva = False
             if preciohecho == ['3,00€'] or preciohecho == ['5,00€'] or preciohecho == ['10,00€']:
-                    precio = card.find_elements(by=By.CSS_SELECTOR, value='[class*="finalPriceBlock"]')
+                    precio = card.find_elements(by=By.CSS_SELECTOR, value='[class*="finalPriceBlock"]') #línea generada por IA
                     importes = re.findall(r'\d+,\d{2}€', precio[0].text)
         
         
