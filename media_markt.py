@@ -4,6 +4,7 @@ import time
 import re
 from selenium.webdriver.common.keys import Keys
 from class_juego import Juego
+from datetime import date
 
 def busqueda_media_markt(nombre):
     """
@@ -186,7 +187,7 @@ def busqueda_media_markt(nombre):
             Ahora tenemos que comprobar que el juego econtrado es el juego que ha pedido el usuario
             """
             #if nuestro:
-            resultado_inertmedio = Juego(producto_limpio_en_pagina, valor[0], es_oferta, plataforma, url, 'mediamarkt')
+            resultado_inertmedio = Juego(producto_limpio_en_pagina, valor[0], es_oferta, plataforma, url, 'mediamarkt',date.today())
             resultado.append(resultado_inertmedio)
                 # print(f'{clave} : {resultado[clave]}')
                 # print(10*'-')
