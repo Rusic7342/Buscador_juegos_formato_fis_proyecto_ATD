@@ -5,8 +5,9 @@ import re
 import requests
 from selenium.common.exceptions import NoSuchElementException
 from rapidfuzz import fuzz
-from class_juego import Juego
 from datetime import date
+import roman
+
 
 def busqueda_amazon(nombre):
 
@@ -25,7 +26,6 @@ def busqueda_amazon(nombre):
  filtro = driver.find_element(by=By.ID, value='searchDropdownBox')
  opcion = filtro.find_element(By.CSS_SELECTOR, 'option[value="search-alias=videogames"]')
  opcion.click()
-
  busqueda = driver.find_element(by=By.ID, value='twotabsearchtextbox')
  busqueda.send_keys(nombre) 
  buscar = driver.find_element(by=By.ID, value='nav-search-submit-text')
@@ -37,17 +37,27 @@ def busqueda_amazon(nombre):
      if not encontrado: return None
      return encontrado[0].get_attribute("textContent").strip()
      
- ## Inicio del código generado por IA ##
+ ## Inicio del código generado por IA (Comprobación de números romanos no incluida)##
  def partir(s):
+     romanos = []
      s = s.lower()
      numeros = set(re.findall(r"\d+", s))
      texto = " ".join(re.sub(r"\d+", " ", s).split())
-     return texto, numeros
+     for palabra in texto.split():
+        try:
+             romanos.append(roman.fromRoman(palabra))
+        except:
+            pass
+     return texto, numeros, romanos
 
  def coincide(consulta, titulo, umbral=95):
-     texto_q, nums_q = partir(consulta)
-     texto_t, nums_t = partir(titulo)
+     texto_q, nums_q, romanos_q = partir(consulta)
+     texto_t, nums_t,romanos_t = partir(titulo)
      if not nums_q <= nums_t: return False
+  
+     if any(romano not in romanos_t for romano in romanos_q):
+        return False
+         
      return fuzz.partial_ratio(texto_q, texto_t) >= umbral
  ## Fin del código generado por IA ##
 
