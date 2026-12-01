@@ -34,7 +34,7 @@ def busqueda_media_markt(nombre):
     
     # nos quedamos con la primera opción ya que suponemos que usuario intruce bien el nemobre
 
-    time.sleep(3)
+    time.sleep(2.5)
 
     for i in range(6): # página usa lazy_loading, que no permite obtener toda la información al principio
         driver.execute_script("window.scrollBy(0,1000)")
@@ -42,7 +42,7 @@ def busqueda_media_markt(nombre):
     # suponemos que todos los artículos que nos interesan están en este rango
     #driver.execute_script('window.scrollTo(0, 0);') # volvemos al pricipio
 
-    time.sleep(0.2)
+    time.sleep(0.8)
 
     seccion_articulos = driver.find_element(by=By.ID, value = 'mms-search-productlist')
 
@@ -133,11 +133,11 @@ def busqueda_media_markt(nombre):
 
     #for url in enlaces_de_articulos:
     for url, producto_limpio_en_pagina in zip(enlaces_de_articulos, nombres_de_articulos):
-        time.sleep(0.5)
+        time.sleep(0.7)
 
         driver.switch_to.new_window('tab')
 
-        time.sleep(0.5)
+        time.sleep(0.7)
 
         driver.get(url)
 
