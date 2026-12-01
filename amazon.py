@@ -6,6 +6,7 @@ import requests
 from selenium.common.exceptions import NoSuchElementException
 from rapidfuzz import fuzz
 from class_juego import Juego
+from datetime import date
 
 
 def busqueda_amazon(nombre):
