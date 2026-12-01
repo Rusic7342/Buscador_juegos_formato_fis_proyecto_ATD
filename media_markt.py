@@ -172,7 +172,7 @@ def busqueda_media_markt(nombre):
             if re.search(r'[+&/]', producto):
                 nuestro = False
             if nuestro:
-                resultado_inertmedio = Juego(producto_limpio_en_pagina, valor[0], es_oferta, plataforma, url, 'mediamarkt', date.today())
+                resultado_inertmedio = Juego(producto_limpio_en_pagina, valor[0], es_oferta, plataforma, url, 'mediamarkt')
                 resultado.append(resultado_inertmedio)
                 # print(f'{clave} : {resultado[clave]}')
                 # print(10*'-')

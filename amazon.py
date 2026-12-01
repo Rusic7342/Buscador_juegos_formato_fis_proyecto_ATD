@@ -7,7 +7,6 @@ from selenium.common.exceptions import NoSuchElementException
 from rapidfuzz import fuzz
 from class_juego import Juego
 
-
 def busqueda_amazon(nombre):
 
  driver = webdriver.Firefox()
@@ -25,6 +24,7 @@ def busqueda_amazon(nombre):
  filtro = driver.find_element(by=By.ID, value='searchDropdownBox')
  opcion = filtro.find_element(By.CSS_SELECTOR, 'option[value="search-alias=videogames"]')
  opcion.click()
+
  busqueda = driver.find_element(by=By.ID, value='twotabsearchtextbox')
  busqueda.send_keys(nombre) 
  buscar = driver.find_element(by=By.ID, value='nav-search-submit-text')
