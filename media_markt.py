@@ -149,7 +149,7 @@ def busqueda_media_markt(nombre):
         es_videojuego = False
         clasificacion = driver.find_element(by=By.CSS_SELECTOR, 
                 value = 'ol.mms-ui-fPSBzf.mms-ui-bYPztT.mms-ui-giGRiL.mms-ui-ddgOEf.mms-ui-kFYpcG.mms-ui-kFYpcb.mms-ui-hTieoa')
-        time.sleep(0.2)
+        time.sleep(1.5)
         sub_clases = clasificacion.find_elements(by=By.TAG_NAME, value = 'li')
         for nivel in sub_clases:
             nombre_nivel = nivel.find_element(by=By.TAG_NAME, value='a').text
