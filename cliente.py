@@ -26,10 +26,15 @@ def buscar_en_resultados_cliente(conexion):
     print('Petición enviada')
     # creamos objeto de tipo tabla, por ahor solo tiene cabeceras
     table_resultante = PrettyTable(['Nombre del articulo', 'Precio', '¿Oferta?', 'Plataforma', 'Tienda', 'Fecha de búsqueda'])
-    recibido_json = conexion.recv(4096).decode().split('|')
+    recibido_json = str()
+    while True:
+        recibido_json += conexion.recv(4096).decode()
+        if '\n' in recibido_json:
+            break
+    recibido_json = recibido_json.split('\n')[0].split('|') # quitamos el ultimo salto de linea y cogemos la primera parte
     print('Respuesta recibida')
-    #lo recibe como '{ "name":"John", "age":30, "city":"New York"} | { "name":"Robin", "age":999, "city":"New Jersey"}'
-    #print(recibido_json)
+    # lo recibe como '{ "name":"John", "age":30, "city":"New York"} | { "name":"Robin", "age":999, "city":"New Jersey"}'
+    # print(recibido_json)
     for objeto in recibido_json:
         if len(objeto) > 0:
             diccionario_temporal = json.loads(objeto) # convierte en un diccionario {'name' : 'John', 'age' : 30, 'city' : 'New York'}
@@ -44,13 +49,19 @@ def consultar_historial_cliente(conexion):
     conexion.send('3'.encode())
     print('Petición enviada')
     table_resultante = PrettyTable(['Nombre del juego', 'Fecha de búsqueda'])
-    recibido_json = conexion.recv(4096).decode().split('|')
+    recibido_json = str()
+    while True:
+        recibido_json += conexion.recv(4096).decode()
+        if '\n' in recibido_json:
+            break
+    recibido_json = recibido_json.split('\n')[0].split('|') # quitamos el ultimo salto de linea y cogemos la primera parte
     print('Respuesta recibida')
     #print(recibido_json)
     for fila in recibido_json:
-        diccionario_temporal = json.loads(fila) # convierte en un diccionario {'name' : 'John', 'age' : 30, 'city' : 'New York'}
-        juego, fecha = diccionario_temporal.items()
-        table_resultante.add_row([juego, fecha])
+        if len(fila) > 0:
+            diccionario_temporal = json.loads(fila) # convierte en un diccionario {'name' : 'John', 'age' : 30, 'city' : 'New York'}
+            juego, fecha = diccionario_temporal.items()
+            table_resultante.add_row([juego, fecha])
     print(table_resultante)
     conexion.close()
 

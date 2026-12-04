@@ -7,7 +7,7 @@ def encontrar_en_paginas_servidor(mensaje_recibido, diccionario_de_busquedas, co
 	nombre_juego = mensaje_recibido[1:]
 	diccionario_de_busquedas[(nombre_juego, date.today())] = buscar_en_tiendas(nombre_juego)
 	print('Busqueda realizdada')
-	conexion.send(f'Se han encontrado {len(diccionario_de_busquedas[(nombre_juego, date.today())])} resultados'.encode())
+	conexion.send(f'Se han encontrado {len(diccionario_de_busquedas[(nombre_juego, date.today())])} resultados\n'.encode())
 	print('Respuesta enviada')
 	conexion.close()
 
@@ -16,6 +16,7 @@ def buscar_en_resultados_servidor(mensaje_recibido, diccionario_de_busquedas, co
 	mensaje_enviar = str()
 	for objeto_juego in diccionario_de_busquedas[(nombre_juego, date.today())]:
 		mensaje_enviar += json.dumps(objeto_juego.to_diccionario_sin_url()) + '|'
+	mensaje_enviar += '\n'
 	conexion.send(mensaje_enviar.encode())
 	print('Respuesta enviada')
 	conexion.close()
@@ -23,7 +24,8 @@ def buscar_en_resultados_servidor(mensaje_recibido, diccionario_de_busquedas, co
 def consultar_historial_servidor(mensaje_recibido, diccionario_de_busquedas, conexion):
 	mensaje_enviar = str()
 	for (juego, fecha_busqueda) in diccionario_de_busquedas.keys():
-		mensaje_enviar += json.dumps({juego : fecha_busqueda}) + '|'
+		mensaje_enviar += json.dumps({juego : str(fecha_busqueda)}) + '|'
+	mensaje_enviar += '\n'
 	conexion.send(mensaje_enviar.encode())
 	print('Respuesta enviada')
 	conexion.close()
