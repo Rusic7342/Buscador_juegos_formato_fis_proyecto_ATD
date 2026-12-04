@@ -3,21 +3,42 @@ import json
 from datetime import date
 from busqueda_concurrente import buscar_en_tiendas
 
+def encontrar_en_paginas_servidor(mensaje_recibido, diccionario_de_busquedas, conexion):
+	nombre_juego = mensaje_recibido[1:]
+	diccionario_de_busquedas[(nombre_juego, date.today())] = buscar_en_tiendas(nombre_juego)
+	conexion.send(f'Se han encontrado {len(diccionario_de_busquedas[(nombre_juego, date.today())])} resultados'.encode())
+	conexion.close()
+
+def buscar_en_resultados_servidor(mensaje_recibido, diccionario_de_busquedas, conexion):
+	nombre_juego = mensaje_recibido[1:]
+	mensaje_enviar = str()
+	for objeto_juego in diccionario_de_busquedas[(nombre_juego, date.today())]:
+		mensaje_enviar += json.dumps(objeto_juego.to_diccionario_sin_url()) + '|'
+	conexion.send(mensaje_enviar.encode())
+	conexion.close()
+
+	
+
+def consultar_historial_servidor(mensaje_recibido, diccionario_de_busquedas, conexion):
+	mensaje_enviar = str()
+	for (juego, fecha_busqueda) in diccionario_de_busquedas.keys():
+		mensaje_enviar += json.dumps({juego : fecha_busqueda}) + '|'
+	conexion.send(mensaje_enviar.encode())
+	conexion.close()
+
 socket_servidor = socket(AF_INET, SOCK_STREAM)
 socket_servidor.bind(('', 200))
 socket_servidor.listen()
 print('Servidor TCP is ready to receive')
 busquedas = dict()
-busquedas = dict()
+
+diccionario_funcionalidad = {1 : encontrar_en_paginas_servidor, 
+                                2 : buscar_en_resultados_servidor,
+								3 : consultar_historial_servidor}
 
 # envia un JSON
 while True:
 
 	(socket_conexion, direccion) = socket_servidor.accept()
 	mensaje_recibido = socket_conexion.recv(4096).decode()
-	busquedas[(mensaje_recibido, date.today)] = buscar_en_tiendas(mensaje_recibido)
-	mensaje_enviar = str()
-	for objeto_juego in busquedas[(mensaje_recibido, date.today)]:
-		mensaje_enviar += json.dumps(objeto_juego.to_diccionario_sin_url()) + '|'
-	socket_conexion.send(mensaje_enviar.encode())
-	socket_conexion.close()
+	diccionario_funcionalidad[int(mensaje_recibido[0])](mensaje_recibido, busquedas, socket_conexion)
