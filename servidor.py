@@ -6,7 +6,9 @@ from busqueda_concurrente import buscar_en_tiendas
 def encontrar_en_paginas_servidor(mensaje_recibido, diccionario_de_busquedas, conexion):
 	nombre_juego = mensaje_recibido[1:]
 	diccionario_de_busquedas[(nombre_juego, date.today())] = buscar_en_tiendas(nombre_juego)
+	print('Busqueda realizdada')
 	conexion.send(f'Se han encontrado {len(diccionario_de_busquedas[(nombre_juego, date.today())])} resultados'.encode())
+	print('Respuesta enviada')
 	conexion.close()
 
 def buscar_en_resultados_servidor(mensaje_recibido, diccionario_de_busquedas, conexion):
@@ -15,15 +17,15 @@ def buscar_en_resultados_servidor(mensaje_recibido, diccionario_de_busquedas, co
 	for objeto_juego in diccionario_de_busquedas[(nombre_juego, date.today())]:
 		mensaje_enviar += json.dumps(objeto_juego.to_diccionario_sin_url()) + '|'
 	conexion.send(mensaje_enviar.encode())
+	print('Respuesta enviada')
 	conexion.close()
-
-	
 
 def consultar_historial_servidor(mensaje_recibido, diccionario_de_busquedas, conexion):
 	mensaje_enviar = str()
 	for (juego, fecha_busqueda) in diccionario_de_busquedas.keys():
 		mensaje_enviar += json.dumps({juego : fecha_busqueda}) + '|'
 	conexion.send(mensaje_enviar.encode())
+	print('Respuesta enviada')
 	conexion.close()
 
 socket_servidor = socket(AF_INET, SOCK_STREAM)
@@ -41,4 +43,5 @@ while True:
 
 	(socket_conexion, direccion) = socket_servidor.accept()
 	mensaje_recibido = socket_conexion.recv(4096).decode()
+	print('Petición recibida')
 	diccionario_funcionalidad[int(mensaje_recibido[0])](mensaje_recibido, busquedas, socket_conexion)
