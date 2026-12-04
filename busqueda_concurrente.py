@@ -9,17 +9,17 @@ ini = time.time()
 def buscar_en_tiendas(juego: str):
     with ThreadPoolExecutor(max_workers=3) as executor:
         futuro_media_markt = executor.submit(busqueda_media_markt, juego)
-        futuro_amazon = executor.submit(busqueda_amazon, juego)
+        # futuro_amazon = executor.submit(busqueda_amazon, juego)
         futuro_game = executor.submit(busqueda_game, juego)
 
         # result() espera a que cada búsqueda termine y devuelve su resultado.
         resultados_media_markt = futuro_media_markt.result()
-        resultados_amazon = futuro_amazon.result()
+        # resultados_amazon = futuro_amazon.result()
         resultados_game = futuro_game.result()
 
     return (
         resultados_media_markt
-        + resultados_amazon
+        # + resultados_amazon
         + resultados_game
     )
 

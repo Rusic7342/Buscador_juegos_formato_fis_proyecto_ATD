@@ -23,7 +23,7 @@ clientSocket.send(mensaje.encode())
 
 
 # creamos objeto de tipo tabla, por ahor solo tiene cabeceras
-table_resultante = PrettyTable(['Nombre del articulo', 'Precio', '¿Oferta?', 'Plataforma', 'Enlace', 'Tienda', 'Fecha de búsqueda'])
+table_resultante = PrettyTable(['Nombre del articulo', 'Precio', '¿Oferta?', 'Plataforma', 'Tienda', 'Fecha de búsqueda'])
 
 recibido_json = clientSocket.recv(4096).decode().split('|')
 #lo recibe como '{ "name":"John", "age":30, "city":"New York"} | { "name":"Robin", "age":999, "city":"New Jersey"}'
