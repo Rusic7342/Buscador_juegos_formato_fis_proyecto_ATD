@@ -45,8 +45,8 @@ def busqueda_game(name):
         original = driver.current_window_handle
 
         control_busqueda = driver.find_elements(by=By.CLASS_NAME, value = 'Pagination-module-scss-module__osRnkW__page') #Para una búsqueda muy general, de un juego que GAME no venda o algo que no sea un juego,
-        for c in control_busqueda:#GAME devuelve muchas páginas y habria que recorrer más de 20, por ejemplo. Ponemos el límite en 7 ya que admitimos margen de páginas llenas de agotados.
-            if int(c.text) >= 7:
+        for c in control_busqueda:#GAME devuelve muchas páginas y habria que recorrer más de 20, por ejemplo. Ponemos el límite en 8 ya que admitimos margen de páginas llenas de agotados.
+            if int(c.text) > 7:
                 driver.close()
                 return respuestas
         
