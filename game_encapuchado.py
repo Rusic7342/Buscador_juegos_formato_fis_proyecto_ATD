@@ -4,8 +4,8 @@ from selenium.webdriver.common.keys import Keys #
 import time
 import re
 import roman
-
-
+import dateparser
+from class_juego import Juego
 
 def busqueda_game(name):
     driver = webdriver.Firefox()
@@ -105,7 +105,9 @@ def busqueda_game(name):
             enlace_amedias = card.find_element(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__infoContent').get_attribute('href')
             rebaja = rebajados[numero]
             plat = plataformas[numero]
-            fecha = fechas[numero]
+            fecha = fechas[numero].lower()
+            if 'confirmar' not in fecha:
+                fecha = dateparser.parse(fecha, languages=["es"])
             nombre = card.find_element(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__titleRow')
             nombre_final = nombre.text.lower()
             nombre_limpio = nombre_final
@@ -159,4 +161,4 @@ def busqueda_game(name):
         time.sleep(0.2)
     driver.close()
     return respuestas
-busqueda_game('Daymare 1994 Sandcastle')
+busqueda_game('fable')
