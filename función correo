@@ -5,6 +5,7 @@ from datetime import datetime
 from email.message import EmailMessage
 import threading
 
+### Inicio del código generado por IA
 def enviar(mail, juego):
     remitente = "botsalidajuegoatd@gmail.com"
     clave = "zjej nmvl jdel yupf"
@@ -18,6 +19,7 @@ def enviar(mail, juego):
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as servidor:
         servidor.login(remitente, clave)
         servidor.send_message(msg)
+### Fin del código generado por IA
 
 def enviar_programado(fecha, nom_juego):
     mail = input("escribe tu correo: ")
