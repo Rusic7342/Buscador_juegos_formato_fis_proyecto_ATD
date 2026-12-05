@@ -3,6 +3,8 @@ from selenium.webdriver.common.by import By
 import time
 import re
 from selenium.webdriver.common.keys import Keys
+import dateparser
+from class_juego import Juego
 
 
 def busqueda_media_markt(nombre):
@@ -187,6 +189,9 @@ def busqueda_media_markt(nombre):
             for i,texto_fecha in enumerate(texto_para_fechas):
                 if texto_fecha == 'Pre-compra ahora con precio garantizado':
                     fecha_final = texto_para_fechas[i+1]
+                    lista_fecha = fecha_final.split(' ')
+                    fecha_final = lista_fecha[-1]
+                    fecha_final = dateparser.parse(fecha_final, languages=["es"], settings={"DATE_ORDER": "DMY"})
                     break
 
             """
@@ -205,4 +210,4 @@ def busqueda_media_markt(nombre):
     driver.quit()
     return resultado
 
-print(busqueda_media_markt('fable'))
+#print(busqueda_media_markt('fable'))
