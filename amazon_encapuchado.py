@@ -1,9 +1,13 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+import time
+import re
 import requests
 from selenium.common.exceptions import NoSuchElementException
 from rapidfuzz import fuzz
 from datetime import date
 import roman
-
+import dateparser
 
 def busqueda_amazon(nombre):
 
@@ -79,6 +83,13 @@ def busqueda_amazon(nombre):
          for i,n in enumerate(texto_para_fechas):
              if 'Este producto saldrá a la venta el' in n:
                  fecha = n
+                 fecha= fecha.split(' ')
+                 for ni, palabra in enumerate(fecha):
+                     if palabra == 'el':
+                         fecha = fecha[ni+1:]
+                         fecha = ' '.join(fecha)
+                         fecha = dateparser.parse(fecha, languages=["es"])
+                 
                  break
          oferta = bool(r.find_elements(By.CSS_SELECTOR, 'span.a-badge[data-a-badge-type="deal"]'))
          enlace = r.find_elements(By.CSS_SELECTOR, '[data-cy="title-recipe"] a')
@@ -95,4 +106,4 @@ def busqueda_amazon(nombre):
  driver.close()
  driver.quit()
  return juegos
-busqueda_amazon('Metro 2039')
+#busqueda_amazon('Metro 2039')
