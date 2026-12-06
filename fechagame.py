@@ -161,4 +161,4 @@ def busqueda_game(name):
         time.sleep(0.2)
     driver.close()
     return respuestas
-busqueda_game('fable')
+ #busqueda_game('fable')
