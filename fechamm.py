@@ -6,7 +6,6 @@ from selenium.webdriver.common.keys import Keys
 import dateparser
 from class_juego import Juego
 
-
 def busqueda_media_markt(nombre):
     """
     Este método busca el juego que pide el usuarion en página https://www.mediamarkt.es/es/
@@ -210,4 +209,4 @@ def busqueda_media_markt(nombre):
     driver.quit()
     return resultado
 
-#print(busqueda_media_markt('fable'))
+#print(busqueda_media_markt('ocarina of time'))
