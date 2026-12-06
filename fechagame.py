@@ -75,6 +75,7 @@ def busqueda_game(name):
         plataformas = []
         rebajados = []
         fechas = []
+        agotados_check = []
         
         for i,candidato in enumerate(filtrados):
             enlace = urls[i]
@@ -82,6 +83,7 @@ def busqueda_game(name):
             time.sleep(1)
             driver.get(enlace)
             clase = driver.find_element(by=By.CLASS_NAME, value = 'ProductDetailPage-module-scss-module__vDJf9G__pdTitleInfo')
+            time.sleep(0.2)
             if 'SOFTWARE' in clase.text:
                 adios.append(candidato)
                 activo = driver.find_element(By.CSS_SELECTOR, 'a[class*="fastCard"][aria-current="page"]') #Línea generada por IA
@@ -99,11 +101,16 @@ def busqueda_game(name):
                     if texto == 'Lanzamiento':
                         fechas.append(texto_para_fechas[i+1])
                         break
+                agot = driver.find_element(by=By.CLASS_NAME,value='ProductDetailPage-module-scss-module__vDJf9G__pdpTop')
+                if 'Agotado' in agot.text:
+                    agotados_check.append(True)
+                agotados_check.append(False)
                     
             driver.close()
             driver.switch_to.window(original)   
         for numero, card in enumerate(adios):
             fecha = ''
+            agot_check = agotados_check[numero]
             enlace_amedias = card.find_element(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__infoContent').get_attribute('href')
             rebaja = rebajados[numero]
             plat = plataformas[numero]
@@ -142,7 +149,7 @@ def busqueda_game(name):
         
                     preciohecho = [importes[-1]]
                     reserva = True
-            if nombre_final is not None:  
+            if nombre_final is not None and agot_check is not True:  
                 objeto=Juego(nombre_final, preciohecho[-1].replace('€', ''),rebaja , plat.lower(), enlace_amedias, 'game',fecha)
                 respuestas.append(objeto)
                 
@@ -165,4 +172,4 @@ def busqueda_game(name):
     driver.close()
     driver.quit()
     return respuestas
-#busqueda_game('monster hunter wilds')
+#busqueda_game('Metro 2039')
