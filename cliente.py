@@ -11,7 +11,13 @@ def encontrar_en_paginas_cliente(conexion):
     mensaje = '1' + nombre_juego.lower().replace(':', '').replace(';', '') # limpiamos el input()
     conexion.send(mensaje.encode())
     print('Petición enviada')
-    recibido_json = conexion.recv(2048).decode()
+    recibido_json = str()
+    while True:
+        datos = conexion.recv(4096)
+        recibido_json += datos.decode()
+        if '\n' in recibido_json:
+            break
+    recibido_json = recibido_json.split('\n')[0] # quitamos el ultimo salto de linea y cogemos la primera parte
     print('Respuesta recibida')
     print(recibido_json)
     conexion.close()
@@ -28,17 +34,69 @@ def buscar_en_resultados_cliente(conexion):
     table_resultante = PrettyTable(['Nombre del articulo', 'Precio', '¿Oferta?', 'Plataforma', 'Tienda', 'Fecha de búsqueda'])
     recibido_json = str()
     while True:
-        recibido_json += conexion.recv(4096).decode()
+        datos = conexion.recv(4096)
+        recibido_json += datos.decode()
         if '\n' in recibido_json:
             break
-    recibido_json = recibido_json.split('\n')[0].split('|') # quitamos el ultimo salto de linea y cogemos la primera parte
+    recibido_json = recibido_json.split('\n')[0] # quitamos el ultimo salto de linea y cogemos la primera parte
     print('Respuesta recibida')
     # lo recibe como '{ "name":"John", "age":30, "city":"New York"} | { "name":"Robin", "age":999, "city":"New Jersey"}'
     # print(recibido_json)
-    for objeto in recibido_json:
-        if len(objeto) > 0:
-            diccionario_temporal = json.loads(objeto) # convierte en un diccionario {'name' : 'John', 'age' : 30, 'city' : 'New York'}
-            table_resultante.add_row(diccionario_temporal.values())
+    precio_min = None
+    precio_max = None
+    solo_ofertas = False
+    tiendas_seleccionadas = None
+    plataformas_seleccionadas = None
+
+    respuesta = input('Establecer precio mínimo? (s/n): ').lower()
+    if respuesta == 's':
+        precio_min = float(input('Introduce el precio mínimo: ').replace(',', '.'))
+    
+    respuesta = input('Establecer precio máximo? (s/n): ').lower()
+    if respuesta == 's':
+        precio_max = float(input('Introduce el precio máximo: ').replace(',', '.'))
+    
+    respuesta = input('Aplicar filtro sobre ofertas? (s/n): ').lower()
+    if respuesta == 's':
+        solo_ofertas = True
+    
+    respuesta = input('Seleccionar tiendas específicas? (s/n): ').lower()
+    if respuesta == 's':
+        print('Tiendas disponibles: 1 - MediaMarkt, 2 - GAME, 3 - Amazon')
+        seleccion = input('Introduce los números separados por comas: ')
+        tiendas_seleccionadas = set()
+        dict_tiendas = {'1': 'mediamarkt', '2': 'game', '3': 'amazon'}
+        for x in seleccion.split(','):
+            if x.strip() in dict_tiendas:
+                tiendas_seleccionadas.add(dict_tiendas[x.strip()])
+
+    respuesta = input('Seleccionar plataformas específicas? (s/n): ').lower()
+    if respuesta == 's':
+        print('Plataformas disponibles: \n 1 - PlayStation 5 \n 2 - PlayStation 4 \n 3 - Xbox Series X|S \n 4 - Xbox One \
+                \n 5 - Nintendo Switch 2 \n 6 - Nintendo Switch')
+        seleccion = input('Introduce los números separados por comas: ')
+        plataformas_seleccionadas = set(seleccion.split(','))
+        dict_plataformas = {'1': ['playstation 5', 'ps5'], '2': ['playstation 4', 'ps4'],'3': ['xbox series x|s', 'xbox series x'],
+            '4': ['xbox one'], '5': ['nintendo switch 2'], '6': ['nintendo switch']}
+        plataformas_seleccionadas = set()
+        for x in seleccion.split(','):
+            if x.strip() in dict_plataformas:
+                for plataforma in dict_plataformas[x.strip()]:
+                    plataformas_seleccionadas.add(plataforma)
+
+    for diccionario_temporal in json.loads(recibido_json):
+        if precio_min is not None:
+            if float(diccionario_temporal['precio']) < precio_min: continue
+        if precio_max is not None:
+            if float(diccionario_temporal['precio']) > precio_max: continue
+        if solo_ofertas:
+            if not diccionario_temporal['oferta']: continue
+        if tiendas_seleccionadas is not None:
+            if diccionario_temporal['tienda'].lower() not in tiendas_seleccionadas: continue
+        if plataformas_seleccionadas is not None:
+            if diccionario_temporal['plataforma'].lower() not in plataformas_seleccionadas: continue
+        # si articulo na pasa alguno de los filtros
+        table_resultante.add_row(diccionario_temporal.values())
     print(table_resultante)
     conexion.close()
 
@@ -51,16 +109,15 @@ def consultar_historial_cliente(conexion):
     table_resultante = PrettyTable(['Nombre del juego', 'Fecha de búsqueda'])
     recibido_json = str()
     while True:
-        recibido_json += conexion.recv(4096).decode()
+        datos = conexion.recv(4096)
+        recibido_json += datos.decode()
         if '\n' in recibido_json:
             break
-    recibido_json = recibido_json.split('\n')[0].split('|') # quitamos el ultimo salto de linea y cogemos la primera parte
+    recibido_json = recibido_json.split('\n')[0] # quitamos el ultimo salto de linea y cogemos la primera parte
     print('Respuesta recibida')
     #print(recibido_json)
-    for fila in recibido_json:
-        if len(fila) > 0:
-            diccionario_temporal = json.loads(fila) # convierte en un diccionario {'name' : 'John', 'age' : 30, 'city' : 'New York'}
-            juego, fecha = diccionario_temporal.items()
+    for diccionario_temporal in json.loads(recibido_json):
+        for juego, fecha in diccionario_temporal.items():
             table_resultante.add_row([juego, fecha])
     print(table_resultante)
     conexion.close()

@@ -88,7 +88,9 @@ def busqueda_media_markt(nombre):
             nombre_limpio_de_input = re.sub(r"['\u2019]", '', nombre.lower()) 
             # para que no se tengan en cuenta ' y ’
             producto_limpio_en_pagina = re.sub(r"['\u2019]", '', productoname.lower())
-            
+            # si se vende el código de descarga no se añade a la lista ya que nos centramos en los discos
+            if 'código' in producto_limpio_en_pagina or 'codigo' in producto_limpio_en_pagina:
+                continue
             lista_pal_nombre_limpio = re.findall(r'\w+', nombre_limpio_de_input.lower())
             lista_pal_producto_limpio = re.findall(r'\w+', producto_limpio_en_pagina.lower())
             
@@ -120,7 +122,7 @@ def busqueda_media_markt(nombre):
         if re.search(r'[+&/]', productoname):
             nuestro = False
 
-        #-------------------------------------------
+        
         if nuestro:
             try:
                 url = enlaces_de_producto[0].get_attribute('href')
