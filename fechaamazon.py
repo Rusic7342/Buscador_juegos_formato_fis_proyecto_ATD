@@ -8,6 +8,7 @@ from rapidfuzz import fuzz
 from datetime import date
 import roman
 import dateparser
+from class_juego import Juego
 
 def busqueda_amazon(nombre):
 
