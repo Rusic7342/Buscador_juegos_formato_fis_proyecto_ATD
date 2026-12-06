@@ -7,6 +7,7 @@ import roman
 import dateparser
 from class_juego import Juego
 
+
 def busqueda_game(name):
     driver = webdriver.Firefox()
     driver.get("https://www.game.es")
@@ -160,5 +161,6 @@ def busqueda_game(name):
         driver.execute_script("arguments[0].click();", siguiente)
         time.sleep(0.2)
     driver.close()
+    driver.quit()
     return respuestas
- #busqueda_game('fable')
+    #busqueda_game('fable')
