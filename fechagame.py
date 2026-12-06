@@ -1,3 +1,4 @@
+from class_juego import Juego
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys #
@@ -5,7 +6,6 @@ import time
 import re
 import roman
 import dateparser
-from class_juego import Juego
 
 
 def busqueda_game(name):
@@ -103,12 +103,14 @@ def busqueda_game(name):
             driver.close()
             driver.switch_to.window(original)   
         for numero, card in enumerate(adios):
+            fecha = ''
             enlace_amedias = card.find_element(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__infoContent').get_attribute('href')
             rebaja = rebajados[numero]
             plat = plataformas[numero]
-            fecha = fechas[numero].lower()
-            if 'confirmar' not in fecha:
-                fecha = dateparser.parse(fecha, languages=["es"])
+            if len(fechas) !=0:
+                fecha = fechas[numero].lower()
+                if 'confirmar' not in fecha:
+                    fecha = dateparser.parse(fecha, languages=["es"])
             nombre = card.find_element(by=By.CLASS_NAME, value = 'ProductListCard-module-scss-module__VLNX9W__titleRow')
             nombre_final = nombre.text.lower()
             nombre_limpio = nombre_final
@@ -163,4 +165,4 @@ def busqueda_game(name):
     driver.close()
     driver.quit()
     return respuestas
-    #busqueda_game('fable')
+#busqueda_game('monster hunter wilds')
