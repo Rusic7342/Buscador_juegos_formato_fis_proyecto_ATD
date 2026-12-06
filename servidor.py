@@ -3,6 +3,12 @@ import json
 from datetime import date
 from busqueda_concurrente import buscar_en_tiendas
 
+'''
+es que send no garantiza que se envie toda la cantidad en una sola vez y devuelve n_bytes enviados 
+entonces habría que combrobar que el resto es nulo
+y sendall lo asegura 
+'''
+
 def encontrar_en_paginas_servidor(mensaje_recibido, diccionario_de_busquedas, conexion):
 	nombre_juego = mensaje_recibido[1:]
 	diccionario_de_busquedas[(nombre_juego, date.today())] = buscar_en_tiendas(nombre_juego)
