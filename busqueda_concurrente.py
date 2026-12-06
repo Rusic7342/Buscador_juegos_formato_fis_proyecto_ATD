@@ -14,7 +14,7 @@ def buscar_en_tiendas(juego: str):
 
         # result() espera a que cada búsqueda termine y devuelve su resultado.
         resultados_media_markt = futuro_media_markt.result()
-        # resultados_amazon = futuro_amazon.result()
+        resultados_amazon = futuro_amazon.result()
         resultados_game = futuro_game.result()
 
     return (
