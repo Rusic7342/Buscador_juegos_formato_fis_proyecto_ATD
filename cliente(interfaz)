@@ -264,7 +264,7 @@ def link(conexion):
         
     conexion.close()
 
-serverName = 'ASUS_Albert'
+serverName = 'Nombre del pispositivo'
 serverPort = 200
 
 diccionario_funcionalidad = {1 : encontrar_en_paginas_cliente, 
