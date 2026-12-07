@@ -206,10 +206,8 @@ def busqueda_media_markt(nombre):
             driver.close()
             driver.switch_to.window(pestana_actual)
 
-        # input()
     
         return resultado
     finally:
          driver.quit()
-    #print(busqueda_media_markt('ocarina of time'))
 
