@@ -1,2 +1,2 @@
-# proyecto_atd
+# Buscador de juegos en formato físico (proyecto ATD)
 
