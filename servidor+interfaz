@@ -27,10 +27,6 @@ def print(*args, **kwargs):
         partes.append(texto)
     salidas.put(' '.join(partes))
 
-# Acaba el código generado por IA
-
-sesion = None   # hilo que ejecuta tu código
-
 def ejecutar_sesion():
     try:
         sesion_cliente()
@@ -38,6 +34,10 @@ def ejecutar_sesion():
         salidas.put(f'Error: {e}')
     finally:
         salidas.put(FIN)
+        
+# Acaba el código generado por IA
+
+sesion = None
 
 def vaciar(cola):
     while not cola.empty():
@@ -45,7 +45,7 @@ def vaciar(cola):
 
 def responder(mensaje, historial):
     global sesion
-    if sesion is None or not sesion.is_alive():     # no hay operación en curso: empieza una nueva
+    if sesion is None or not sesion.is_alive():
         vaciar(entradas)
         vaciar(salidas)
         entradas.put(mensaje)                       # el primer mensaje responde al menú
@@ -80,6 +80,7 @@ def sesion_cliente():
     diccionario_funcionalidad[int(inputado)](clientSocket)
 
 gr.ChatInterface(responder, title='Buscador de videojuegos', description=MENU).launch()
+
 
 
 
@@ -204,6 +205,10 @@ def consultar_historial_cliente(conexion):
 
 serverName = 'ASUS_Albert'
 serverPort = 200
+
+diccionario_funcionalidad = {1 : encontrar_en_paginas_cliente, 
+                                2 : buscar_en_resultados_cliente,
+                                3 : consultar_historial_cliente}
 
 diccionario_funcionalidad = {1 : encontrar_en_paginas_cliente, 
                                 2 : buscar_en_resultados_cliente,
