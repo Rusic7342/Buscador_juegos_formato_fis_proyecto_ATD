@@ -162,21 +162,27 @@ def link(conexion):
     '''
     nombre_juego = input('Introduce el nombre del juego a buscar: ')
     mensaje = '5' + nombre_juego.lower().replace(':', '').replace(';', '') # limpiamos el input()
-    conexion.send(mensaje.encode())
+    conexion.sendall(mensaje.encode())
     print('Petición enviada')
     table_resultante = PrettyTable(['Nombre del juego', 'URL'])
-    datos = conexion.recv(4096)
-    recibido_json = datos.decode()
-    lista = json.loads(recibido_json)
-    recibido_json = recibido_json.split('\n')[0] # quitamos el ultimo salto de linea y cogemos la primera parte
+    recibido_json = str()
+    while True:
+        datos = conexion.recv(4096)
+        recibido_json += datos.decode()
+        if '\n' in recibido_json:
+            break
+    print('Respuesta recibida')
+    recibido_json = recibido_json.split('\n')[0]
+    lista = json.loads(recibido_json) # quitamos el ultimo salto de linea y cogemos la primera parte
     print('Respuesta recibida')
     #print(recibido_json)
-    for diccionario_temporal in json.loads(recibido_json):
-        for juego, url in diccionario_temporal.items():
-            table_resultante.add_row([juego, url])
-            
-    print(table_resultante)      
-        
+    for diccionario_temporal in lista:
+        table_resultante.add_row([
+            diccionario_temporal['nombre'],
+            diccionario_temporal['url']
+        ])
+
+    print(table_resultante)
     conexion.close()
 
 serverName = 'ASUS_Albert'
