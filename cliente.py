@@ -182,13 +182,13 @@ def link(conexion):
     for diccionario_temporal in lista:
         table_resultante.add_row([
             diccionario_temporal['nombre'],
-            diccionario_temporal['url']
+            diccionario_temporal['link']
         ])
 
     print(table_resultante)
     conexion.close()
 
-serverName = 'Nombre del dispositivo'
+serverName = 'MY_LAPTOP'
 serverPort = 200
 
 diccionario_funcionalidad = {1 : encontrar_en_paginas_cliente, 
