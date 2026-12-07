@@ -185,7 +185,7 @@ def link(conexion):
     print(table_resultante)
     conexion.close()
 
-serverName = 'ASUS_Albert'
+serverName = 'Nombre del dispositivo'
 serverPort = 200
 
 diccionario_funcionalidad = {1 : encontrar_en_paginas_cliente, 
