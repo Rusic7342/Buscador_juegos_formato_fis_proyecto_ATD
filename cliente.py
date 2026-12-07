@@ -140,8 +140,7 @@ def fecha_de_salida(conexion):
     print('Respuesta recibida')
     #print(recibido_json)
     for diccionario_temporal in json.loads(recibido_json):
-        for juego, fecha in diccionario_temporal.items():
-            table_resultante.add_row([juego, fecha])
+        table_resultante.add_row([diccionario_temporal['nombre'], diccionario_temporal['fecha_salida']])
             
     print(table_resultante)
 
@@ -195,7 +194,7 @@ inputado = input('Encontar apariencias de un juego - 1' \
                 '\nVer los resultados de la búsqueda (con parámetros) - 2' \
                 '\nConsultar el historial - 3' \
                 '\nVer fecha de salida - 4'
-                 '\nLink a producto - 5\n')
+                '\nLink a producto - 5\n')
 
 diccionario_funcionalidad[int(inputado)](clientSocket)
                 '\nVer fecha de salida - 4\n')
