@@ -102,6 +102,11 @@ def busqueda_game(name):
                             break
                     else:
                         fechas.append('')
+                    agot = driver.find_element(by=By.CLASS_NAME,value='ProductDetailPage-module-scss-module__vDJf9G__pdpTop')
+                    if 'Agotado' in agot.text:
+                        agotados_check.append(True)
+                    else:
+                        agotados_check.append(False)
                         
                 driver.close()
                 driver.switch_to.window(original)   
