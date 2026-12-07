@@ -1,0 +1,174 @@
+from socket import *
+import json
+from prettytable import PrettyTable # permite trabajar con tablas mediante listas de forma comoda
+from correo import enviar_programado
+from datetime import datetime
+import threading
+
+def encontrar_en_paginas_cliente(conexion):
+    '''
+    esta operación tiene código 1
+    '''
+    nombre_juego = input('Introduce el nombre del juego a buscar: ')
+    mensaje = '1' + nombre_juego.lower().replace(':', '').replace(';', '') # limpiamos el input()
+    conexion.send(mensaje.encode())
+    print('Petición enviada')
+    recibido_json = str()
+    while True:
+        datos = conexion.recv(4096)
+        recibido_json += datos.decode()
+        if '\n' in recibido_json:
+            break
+    recibido_json = recibido_json.split('\n')[0] # quitamos el ultimo salto de linea y cogemos la primera parte
+    print('Respuesta recibida')
+    print(recibido_json)
+    conexion.close()
+
+def buscar_en_resultados_cliente(conexion):
+    '''
+    esta operación tiene código 2
+    '''
+    nombre_juego = input('Introduce el nombre del juego a buscar: ')
+    mensaje = '2' + nombre_juego.lower().replace(':', '').replace(';', '') # limpiamos el input()
+    conexion.send(mensaje.encode())
+    print('Petición enviada')
+    # creamos objeto de tipo tabla, por ahor solo tiene cabeceras
+    table_resultante = PrettyTable(['Nombre del articulo', 'Precio', '¿Oferta?', 'Plataforma', 'Tienda', 'Fecha de búsqueda'])
+    recibido_json = str()
+    while True:
+        datos = conexion.recv(4096)
+        recibido_json += datos.decode()
+        if '\n' in recibido_json:
+            break
+    recibido_json = recibido_json.split('\n')[0] # quitamos el ultimo salto de linea y cogemos la primera parte
+    print('Respuesta recibida')
+    # lo recibe como '{ "name":"John", "age":30, "city":"New York"} | { "name":"Robin", "age":999, "city":"New Jersey"}'
+    # print(recibido_json)
+    precio_min = None
+    precio_max = None
+    solo_ofertas = False
+    tiendas_seleccionadas = None
+    plataformas_seleccionadas = None
+
+    respuesta = input('Establecer precio mínimo? (s/n): ').lower()
+    if respuesta == 's':
+        precio_min = float(input('Introduce el precio mínimo: ').replace(',', '.'))
+    
+    respuesta = input('Establecer precio máximo? (s/n): ').lower()
+    if respuesta == 's':
+        precio_max = float(input('Introduce el precio máximo: ').replace(',', '.'))
+    
+    respuesta = input('Aplicar filtro sobre ofertas? (s/n): ').lower()
+    if respuesta == 's':
+        solo_ofertas = True
+    
+    respuesta = input('Seleccionar tiendas específicas? (s/n): ').lower()
+    if respuesta == 's':
+        print('Tiendas disponibles: 1 - MediaMarkt, 2 - GAME, 3 - Amazon')
+        seleccion = input('Introduce los números separados por comas: ')
+        tiendas_seleccionadas = set()
+        dict_tiendas = {'1': 'mediamarkt', '2': 'game', '3': 'amazon'}
+        for x in seleccion.split(','):
+            if x.strip() in dict_tiendas:
+                tiendas_seleccionadas.add(dict_tiendas[x.strip()])
+
+    respuesta = input('Seleccionar plataformas específicas? (s/n): ').lower()
+    if respuesta == 's':
+        print('Plataformas disponibles: \n 1 - PlayStation 5 \n 2 - PlayStation 4 \n 3 - Xbox Series X|S \n 4 - Xbox One \
+                \n 5 - Nintendo Switch 2 \n 6 - Nintendo Switch')
+        seleccion = input('Introduce los números separados por comas: ')
+        plataformas_seleccionadas = set(seleccion.split(','))
+        dict_plataformas = {'1': ['playstation 5', 'ps5'], '2': ['playstation 4', 'ps4'],'3': ['xbox series x|s', 'xbox series x'],
+            '4': ['xbox one'], '5': ['nintendo switch 2'], '6': ['nintendo switch']}
+        plataformas_seleccionadas = set()
+        for x in seleccion.split(','):
+            if x.strip() in dict_plataformas:
+                for plataforma in dict_plataformas[x.strip()]:
+                    plataformas_seleccionadas.add(plataforma)
+
+    for diccionario_temporal in json.loads(recibido_json):
+        if precio_min is not None:
+            if float(diccionario_temporal['precio']) < precio_min: continue
+        if precio_max is not None:
+            if float(diccionario_temporal['precio']) > precio_max: continue
+        if solo_ofertas:
+            if not diccionario_temporal['oferta']: continue
+        if tiendas_seleccionadas is not None:
+            if diccionario_temporal['tienda'].lower() not in tiendas_seleccionadas: continue
+        if plataformas_seleccionadas is not None:
+            if diccionario_temporal['plataforma'].lower() not in plataformas_seleccionadas: continue
+        # si articulo na pasa alguno de los filtros
+        table_resultante.add_row(diccionario_temporal.values())
+    print(table_resultante)
+    conexion.close()
+
+def consultar_historial_cliente(conexion):
+    '''
+    esta operación tiene código 3
+    '''
+    conexion.send('3'.encode())
+    print('Petición enviada')
+    table_resultante = PrettyTable(['Nombre del juego', 'Fecha de búsqueda'])
+    recibido_json = str()
+    while True:
+        datos = conexion.recv(4096)
+        recibido_json += datos.decode()
+        if '\n' in recibido_json:
+            break
+    recibido_json = recibido_json.split('\n')[0] # quitamos el ultimo salto de linea y cogemos la primera parte
+    print('Respuesta recibida')
+    #print(recibido_json)
+    for diccionario_temporal in json.loads(recibido_json):
+        for juego, fecha in diccionario_temporal.items():
+            table_resultante.add_row([juego, fecha])
+    print(table_resultante)
+    conexion.close()
+
+def fecha_de_salida(conexion):
+    '''
+    esta operación tiene código 4
+    '''
+    nombre_juego = input('Introduce el nombre del juego a buscar: ')
+    mensaje = '4' + nombre_juego.lower().replace(':', '').replace(';', '') # limpiamos el input()
+    conexion.send(mensaje.encode())
+    print('Petición enviada')
+    table_resultante = PrettyTable(['Nombre del juego', 'Fecha de búsqueda'])
+    datos = conexion.recv(4096)
+    recibido_json = datos.decode()
+    lista = json.loads(recibido_json)
+    recibido_json = recibido_json.split('\n')[0] # quitamos el ultimo salto de linea y cogemos la primera parte
+    print('Respuesta recibida')
+    #print(recibido_json)
+    for diccionario_temporal in json.loads(recibido_json):
+        for juego, fecha in diccionario_temporal.items():
+            table_resultante.add_row([juego, fecha])
+            
+    print(table_resultante)
+
+    
+    respuesta = input('Quieres un recordatorio cuando salga el juego? (s/n): ').lower()
+    if respuesta == 's':
+        fecha = min(x['fecha_salida'] for x in lista if x['fecha_salida'] != '')
+        tipo_fecha = datetime.strptime(fecha, "%Y-%m-%d %H:%M:%S")
+        hilo = threading.Thread(target=enviar_programado, args=(tipo_fecha, nombre_juego))
+        hilo.start()
+        
+        
+    conexion.close()
+
+serverName = 'ASUS_Albert'
+serverPort = 200
+
+diccionario_funcionalidad = {1 : encontrar_en_paginas_cliente, 
+                                2 : buscar_en_resultados_cliente,
+                                3 : consultar_historial_cliente,
+                            4 : fecha_de_salida}
+
+clientSocket = socket(AF_INET, SOCK_STREAM)
+clientSocket.connect((serverName,serverPort))
+inputado = input('Encontar apariencias de un juego - 1' \
+                '\nVer los resultados de la búsqueda (con parámetros) - 2' \
+                '\nConsultar el historial - 3' \
+                '\nVer fecha de salida - 4\n')
+
+diccionario_funcionalidad[int(inputado)](clientSocket)
