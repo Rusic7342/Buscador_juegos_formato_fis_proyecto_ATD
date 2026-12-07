@@ -4,6 +4,9 @@ import threading
 import queue
 import gradio as gr
 from prettytable import PrettyTable
+from correo import enviar_programado
+from datetime import datetime
+
 
 # Empieza el código generado por IA
 
@@ -60,7 +63,7 @@ def responder(mensaje, historial):
         if item is ESPERA:
             break
         if item is FIN:
-            texto += '\n\n*(Fin de la operación. Escribe 1, 2 o 3 para hacer otra.)*'
+            texto += '\n\n*(Fin de la operación. Escribe 1, 2, 3, 4 o 5 para hacer otra.)*'
             break
         texto += item + '\n\n'
         yield texto
@@ -69,7 +72,9 @@ def responder(mensaje, historial):
 MENU = ('**¿Qué operación quieres hacer?** Escribe el número:\n\n'
         '- **1** - Encontrar apariencias de un juego\n'
         '- **2** - Ver los resultados de la búsqueda (con parámetros)\n'
-        '- **3** - Consultar el historial')
+        '- **3** - Consultar el historial\n'
+        '- **4** - Ver fecha de salida\n'
+        '- **5** - Consultar el producto en la página')
 
 def sesion_cliente():
     clientSocket = socket(AF_INET, SOCK_STREAM)
@@ -203,13 +208,67 @@ def consultar_historial_cliente(conexion):
     print(table_resultante)
     conexion.close()
 
+def fecha_de_salida(conexion):
+    '''
+    esta operación tiene código 4
+    '''
+    nombre_juego = input('Introduce el nombre del juego a buscar: ')
+    mensaje = '4' + nombre_juego.lower().replace(':', '').replace(';', '') # limpiamos el input()
+    conexion.send(mensaje.encode())
+    print('Petición enviada')
+    table_resultante = PrettyTable(['Nombre del juego', 'Fecha de búsqueda'])
+    datos = conexion.recv(4096)
+    recibido_json = datos.decode()
+    lista = json.loads(recibido_json)
+    recibido_json = recibido_json.split('\n')[0] # quitamos el ultimo salto de linea y cogemos la primera parte
+    print('Respuesta recibida')
+    #print(recibido_json)
+    for diccionario_temporal in json.loads(recibido_json):
+        for juego, fecha in diccionario_temporal.items():
+            table_resultante.add_row([juego, fecha])
+            
+    print(table_resultante)
+
+    
+    respuesta = input('Quieres un recordatorio cuando salga el juego? (s/n): ').lower()
+    if respuesta == 's':
+        mail = input("Escribe tu correo: ")
+        fecha = min(x['fecha_salida'] for x in lista if x['fecha_salida'] != '')
+        tipo_fecha = datetime.strptime(fecha, "%Y-%m-%d %H:%M:%S")
+        hilo = threading.Thread(target=enviar_programado, args=(tipo_fecha, nombre_juego, mail))
+        hilo.start()
+        
+        
+    conexion.close()
+
+def link(conexion):
+    '''
+    esta operación tiene código 5
+    '''
+    nombre_juego = input('Introduce el nombre del juego a buscar: ')
+    mensaje = '5' + nombre_juego.lower().replace(':', '').replace(';', '') # limpiamos el input()
+    conexion.send(mensaje.encode())
+    print('Petición enviada')
+    table_resultante = PrettyTable(['Nombre del juego', 'URL'])
+    datos = conexion.recv(4096)
+    recibido_json = datos.decode()
+    lista = json.loads(recibido_json)
+    recibido_json = recibido_json.split('\n')[0] # quitamos el ultimo salto de linea y cogemos la primera parte
+    print('Respuesta recibida')
+    #print(recibido_json)
+    for diccionario_temporal in json.loads(recibido_json):
+        for juego, url in diccionario_temporal.items():
+            table_resultante.add_row([juego, url])
+            
+    print(table_resultante)      
+        
+    conexion.close()
+
 serverName = 'ASUS_Albert'
 serverPort = 200
 
 diccionario_funcionalidad = {1 : encontrar_en_paginas_cliente, 
                                 2 : buscar_en_resultados_cliente,
-                                3 : consultar_historial_cliente}
-
-diccionario_funcionalidad = {1 : encontrar_en_paginas_cliente, 
-                                2 : buscar_en_resultados_cliente,
-                                3 : consultar_historial_cliente}
+                                3 : consultar_historial_cliente,
+                            4 : fecha_de_salida,
+                            5 : link}
