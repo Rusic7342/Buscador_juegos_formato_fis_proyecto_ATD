@@ -1,6 +1,7 @@
 from socket import *
 import json
 from prettytable import PrettyTable # permite trabajar con tablas mediante listas de forma comoda
+from datetime import date
 # tabulate no es tan bonito
 
 def encontrar_en_paginas_cliente(conexion):
@@ -45,6 +46,7 @@ def buscar_en_resultados_cliente(conexion):
     precio_min = None
     precio_max = None
     solo_ofertas = False
+    solo_today = False
     tiendas_seleccionadas = None
     plataformas_seleccionadas = None
 
@@ -59,6 +61,10 @@ def buscar_en_resultados_cliente(conexion):
     respuesta = input('Aplicar filtro sobre ofertas? (s/n): ').lower()
     if respuesta == 's':
         solo_ofertas = True
+
+    respuesta = input('Mostrar solo los resultados de las búsquedas realizadas hoy (s/n): ').lower()
+    if respuesta == 's':
+        solo_today = True
     
     respuesta = input('Seleccionar tiendas específicas? (s/n): ').lower()
     if respuesta == 's':
@@ -91,6 +97,8 @@ def buscar_en_resultados_cliente(conexion):
             if float(diccionario_temporal['precio']) > precio_max: continue
         if solo_ofertas:
             if not diccionario_temporal['oferta']: continue
+        if solo_today:
+            if diccionario_temporal['fecha'] != str(date.today()): continue
         if tiendas_seleccionadas is not None:
             if diccionario_temporal['tienda'].lower() not in tiendas_seleccionadas: continue
         if plataformas_seleccionadas is not None:

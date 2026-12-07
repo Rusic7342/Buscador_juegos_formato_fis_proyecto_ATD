@@ -20,10 +20,11 @@ def encontrar_en_paginas_servidor(mensaje_recibido, diccionario_de_busquedas, co
 def buscar_en_resultados_servidor(mensaje_recibido, diccionario_de_busquedas, conexion):
 	nombre_juego = mensaje_recibido[1:]
 	mensaje_enviar = str()
-	resultados = diccionario_de_busquedas[(nombre_juego, date.today())]
 	lista_resultados = list()
-	for objeto_juego in resultados:
-		lista_resultados.append(objeto_juego.to_diccionario_sin_url())
+	for (juego, fecha), resultados in diccionario_de_busquedas.items():
+		if juego == nombre_juego:
+			for objeto_juego in resultados:
+				lista_resultados.append(objeto_juego.to_diccionario_sin_url())	
 	mensaje_enviar = json.dumps(lista_resultados)
 	conexion.sendall((mensaje_enviar + '\n').encode())
 	print('Respuesta enviada')

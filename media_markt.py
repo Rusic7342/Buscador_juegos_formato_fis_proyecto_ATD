@@ -118,11 +118,6 @@ def busqueda_media_markt(nombre):
         if re.search(r'[+&/]', productoname):
             nuestro = False
 
-        # quitamos el productos que contienen varias juegos separados por +, & o /
-        if re.search(r'[+&/]', productoname):
-            nuestro = False
-
-        
         if nuestro:
             try:
                 url = enlaces_de_producto[0].get_attribute('href')
