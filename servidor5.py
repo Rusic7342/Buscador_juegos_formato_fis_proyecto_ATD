@@ -51,6 +51,18 @@ def fecha_de_salida(mensaje_recibido, diccionario_de_busquedas, conexion):
 	print('Respuesta enviada')
 	conexion.close()
 
+def link(mensaje_recibido, diccionario_de_busquedas, conexion):
+	nombre_juego = mensaje_recibido[1:]
+	mensaje_enviar = str()
+	resultados = diccionario_de_busquedas[(nombre_juego, date.today())]
+	lista_resultados = list()
+	for objeto_juego in resultados:
+		lista_resultados.append(objeto_juego.to_diccionario_link())
+	mensaje_enviar = json.dumps(lista_resultados)
+	conexion.sendall((mensaje_enviar).encode())
+	print('Respuesta enviada')
+	conexion.close()
+
 socket_servidor = socket(AF_INET, SOCK_STREAM)
 socket_servidor.bind(('', 200))
 socket_servidor.listen()
@@ -60,7 +72,8 @@ busquedas = dict()
 diccionario_funcionalidad = {1 : encontrar_en_paginas_servidor, 
                                 2 : buscar_en_resultados_servidor,
 								3 : consultar_historial_servidor,
-                            4 : fecha_de_salida}
+                            4 : fecha_de_salida,
+                            5 : link}
 
 # envia un JSON
 while True:
