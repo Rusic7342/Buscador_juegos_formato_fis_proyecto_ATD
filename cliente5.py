@@ -156,19 +156,47 @@ def fecha_de_salida(conexion):
         
     conexion.close()
 
+def link(conexion):
+    '''
+    esta operación tiene código 5
+    '''
+    nombre_juego = input('Introduce el nombre del juego a buscar: ')
+    mensaje = '5' + nombre_juego.lower().replace(':', '').replace(';', '') # limpiamos el input()
+    conexion.send(mensaje.encode())
+    print('Petición enviada')
+    table_resultante = PrettyTable(['Nombre del juego', 'URL'])
+    datos = conexion.recv(4096)
+    recibido_json = datos.decode()
+    lista = json.loads(recibido_json)
+    recibido_json = recibido_json.split('\n')[0] # quitamos el ultimo salto de linea y cogemos la primera parte
+    print('Respuesta recibida')
+    #print(recibido_json)
+    for diccionario_temporal in json.loads(recibido_json):
+        for juego, url in diccionario_temporal.items():
+            table_resultante.add_row([juego, url])
+            
+    print(table_resultante)      
+        
+    conexion.close()
+
 serverName = 'ASUS_Albert'
 serverPort = 200
 
 diccionario_funcionalidad = {1 : encontrar_en_paginas_cliente, 
                                 2 : buscar_en_resultados_cliente,
                                 3 : consultar_historial_cliente,
-                            4 : fecha_de_salida}
+                            4 : fecha_de_salida,
+                            5 : link}
 
 clientSocket = socket(AF_INET, SOCK_STREAM)
 clientSocket.connect((serverName,serverPort))
 inputado = input('Encontar apariencias de un juego - 1' \
                 '\nVer los resultados de la búsqueda (con parámetros) - 2' \
                 '\nConsultar el historial - 3' \
+                '\nVer fecha de salida - 4'
+                 '\nLink a producto - 5\n')
+
+diccionario_funcionalidad[int(inputado)](clientSocket)
                 '\nVer fecha de salida - 4\n')
 
 diccionario_funcionalidad[int(inputado)](clientSocket)
