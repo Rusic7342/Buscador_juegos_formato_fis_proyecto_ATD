@@ -5,7 +5,7 @@ import queue
 import gradio as gr
 from prettytable import PrettyTable
 
-# Empieza el código de la interfaz
+# Empieza el código generado por IA
 
 entradas = queue.Queue()   # lo que escribe el usuario en el chat
 salidas = queue.Queue()    # lo que el programa quiere mostrar en el chat
@@ -26,7 +26,9 @@ def print(*args, **kwargs):
             texto = f'```\n{texto}\n```'   # bloque de código: conserva la tabla / el JSON
         partes.append(texto)
     salidas.put(' '.join(partes))
-    
+
+# Acaba el código generado por IA
+
 sesion = None   # hilo que ejecuta tu código
 
 def ejecutar_sesion():
@@ -79,8 +81,6 @@ def sesion_cliente():
 
 gr.ChatInterface(responder, title='Buscador de videojuegos', description=MENU).launch()
 
-
-# Acaba el código de la interfaz
 
 
 def encontrar_en_paginas_cliente(conexion):
