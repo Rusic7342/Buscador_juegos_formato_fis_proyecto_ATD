@@ -12,7 +12,7 @@ class Juego:
         self._shop = tienda
         self._search_date = date.today()
         # self._busqueda_day = busqueda_day
-        self._date_game = date_check
+        self._date_game = str(date_check)
 
     def __lt__(self, other): return self._price < other._price
 
@@ -38,4 +38,16 @@ class Juego:
         result['plataforma'] = self._plat
         result['tienda'] = self._shop
         result['fecha'] = f'{self._search_date}'
+        return result
+
+    def to_diccionario_salida(self):
+        result = dict()
+        result['nombre'] = self._name
+        result['fecha_salida'] = self._date_game
+        return result
+
+    def to_diccionario_link(self):
+        result = dict()
+        result['nombre'] = self._name
+        result['link'] = self._link
         return result
