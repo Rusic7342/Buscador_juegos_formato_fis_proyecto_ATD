@@ -148,9 +148,10 @@ def fecha_de_salida(conexion):
     
     respuesta = input('Quieres un recordatorio cuando salga el juego? (s/n): ').lower()
     if respuesta == 's':
+        mail = input("Escribe tu correo: ")
         fecha = min(x['fecha_salida'] for x in lista if x['fecha_salida'] != '')
         tipo_fecha = datetime.strptime(fecha, "%Y-%m-%d %H:%M:%S")
-        hilo = threading.Thread(target=enviar_programado, args=(tipo_fecha, nombre_juego))
+        hilo = threading.Thread(target=enviar_programado, args=(tipo_fecha, nombre_juego, mail))
         hilo.start()
         
         
