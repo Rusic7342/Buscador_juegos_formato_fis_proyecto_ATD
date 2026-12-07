@@ -7,14 +7,14 @@ import threading
 import re
 
 def enviar(mail, juego):
-    remitente = "botsalidajuegoatd@gmail.com"
-    clave = "zjej nmvl jdel yupf"
+    remitente = "bot"
+    clave = "clave del bot"
 
     msg = EmailMessage()
     msg["From"] = remitente
     msg["To"] = mail
     msg["Subject"] = f"Ya ha salido {nom_juego}!"
-    msg.set_content("Hola, este correo se ha enviado desde un script.")
+    msg.set_content(f"Este es un recordatorio que programaste para avisarte de que a parir de hoy ya está disponible {nom_juego} en las tiendas")
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as servidor:
         servidor.login(remitente, clave)
