@@ -1,6 +1,0 @@
-media markt:
-    1) guardar en lista selectores anteriores para comprobar
-    2) trarar excepciones (usuario lo introduce mal, no se encuentra nada...)
-    5) acabar comentarios de la función
-
-si que puede ser que el mismo juego aparece varias veces para la misma plataforma pero con diferentes precios
