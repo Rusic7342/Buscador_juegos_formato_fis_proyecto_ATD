@@ -197,6 +197,3 @@ inputado = input('Encontar apariencias de un juego - 1' \
                 '\nLink a producto - 5\n')
 
 diccionario_funcionalidad[int(inputado)](clientSocket)
-                '\nVer fecha de salida - 4\n')
-
-diccionario_funcionalidad[int(inputado)](clientSocket)
