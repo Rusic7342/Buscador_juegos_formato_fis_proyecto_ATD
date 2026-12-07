@@ -76,6 +76,7 @@ def busqueda_game(name):
             plataformas = []
             rebajados = []
             fechas = []
+            agotados_check = []
             
             for i,candidato in enumerate(filtrados):
                 enlace = urls[i]
