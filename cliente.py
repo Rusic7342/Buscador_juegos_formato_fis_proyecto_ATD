@@ -132,14 +132,18 @@ def fecha_de_salida(conexion):
     mensaje = '4' + nombre_juego.lower().replace(':', '').replace(';', '') # limpiamos el input()
     conexion.send(mensaje.encode())
     print('Petición enviada')
-    table_resultante = PrettyTable(['Nombre del juego', 'Fecha de búsqueda'])
-    datos = conexion.recv(4096)
-    recibido_json = datos.decode()
+    table_resultante = PrettyTable(['Nombre del juego', 'Fecha de salida'])
+    recibido_json = str()
+    while True:
+        datos = conexion.recv(4096)
+        recibido_json += datos.decode()
+        if '\n' in recibido_json:
+            break
     lista = json.loads(recibido_json)
     recibido_json = recibido_json.split('\n')[0] # quitamos el ultimo salto de linea y cogemos la primera parte
     print('Respuesta recibida')
     #print(recibido_json)
-    for diccionario_temporal in json.loads(recibido_json):
+    for diccionario_temporal in lista:
         table_resultante.add_row([diccionario_temporal['nombre'], diccionario_temporal['fecha_salida']])
             
     print(table_resultante)
@@ -174,7 +178,6 @@ def link(conexion):
     print('Respuesta recibida')
     recibido_json = recibido_json.split('\n')[0]
     lista = json.loads(recibido_json) # quitamos el ultimo salto de linea y cogemos la primera parte
-    print('Respuesta recibida')
     #print(recibido_json)
     for diccionario_temporal in lista:
         table_resultante.add_row([

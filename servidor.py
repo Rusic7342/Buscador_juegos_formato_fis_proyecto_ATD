@@ -47,7 +47,7 @@ def fecha_de_salida(mensaje_recibido, diccionario_de_busquedas, conexion):
 	for objeto_juego in resultados:
 		lista_resultados.append(objeto_juego.to_diccionario_salida())
 	mensaje_enviar = json.dumps(lista_resultados)
-	conexion.sendall((mensaje_enviar).encode())
+	conexion.sendall((mensaje_enviar + '\n').encode())
 	print('Respuesta enviada')
 	conexion.close()
 
@@ -59,7 +59,7 @@ def link(mensaje_recibido, diccionario_de_busquedas, conexion):
 	for objeto_juego in resultados:
 		lista_resultados.append(objeto_juego.to_diccionario_link())
 	mensaje_enviar = json.dumps(lista_resultados)
-	conexion.sendall((mensaje_enviar).encode())
+	conexion.sendall((mensaje_enviar + '\n').encode())
 	print('Respuesta enviada')
 	conexion.close()
 
