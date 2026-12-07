@@ -174,4 +174,3 @@ def busqueda_game(name):
         return respuestas
     finally:
         driver.quit()
-#busqueda_game('monster hunter wilds')
