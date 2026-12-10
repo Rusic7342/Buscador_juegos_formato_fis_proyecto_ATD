@@ -53,8 +53,10 @@ def busqueda_amazon(nombre):
     ## Inicio del código generado por IA##
     def partir(s):
         s = s.lower()
+        s = re.sub(r'\b(?:ps|playstation|xbox|switch|wii|nintendo|series)\W*\d+', ' ', s)
+        s = re.sub(r'\b3ds\b|\b(?:series|one)\s+[xs]\b', ' ', s)
         palabras = []
-        for palabra in s.split():
+        for palabra in re.findall(r'[a-z0-9]+', s):
             try:
                 n = roman.fromRoman(palabra.upper())
                 if palabra != 'i' and n <= 30:
@@ -70,7 +72,7 @@ def busqueda_amazon(nombre):
     def coincide(consulta, titulo, umbral=95):
         texto_q, nums_q = partir(consulta)
         texto_t, nums_t = partir(titulo)
-        if not nums_q <= nums_t: return False
+        if nums_q != nums_t: return False
         return fuzz.partial_ratio(texto_q, texto_t) >= umbral
     ## Fin del código generado por IA ##
 
