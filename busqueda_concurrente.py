@@ -11,7 +11,7 @@ def buscar_en_tiendas(juego: str):
     resultados = []
 
     with ThreadPoolExecutor(max_workers=3) as executor:
-        futuros = [executor.submit(tienda, juego) for tienda in tiendas]  # CAMBIO
+        futuros = [executor.submit(tienda, juego) for tienda in tiendas]
 
         for tienda, futuro in zip(tiendas, futuros):
             try:
@@ -19,7 +19,7 @@ def buscar_en_tiendas(juego: str):
             except Exception as error:
                 print(f"[AVISO] Falló {tienda.__name__}: {error!r}")
 
-    return resultados  # igual que antes: devuelve solo la lista
+    return resultados
 
 
 def main():
