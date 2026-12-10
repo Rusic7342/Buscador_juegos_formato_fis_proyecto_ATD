@@ -7,36 +7,29 @@ from game import busqueda_game
 ini = time.time()
 
 def buscar_en_tiendas(juego: str):
+    tiendas = [busqueda_media_markt, busqueda_amazon, busqueda_game]
+    resultados = []
+
     with ThreadPoolExecutor(max_workers=3) as executor:
-        futuro_media_markt = executor.submit(busqueda_media_markt, juego)
-        futuro_amazon = executor.submit(busqueda_amazon, juego)
-        futuro_game = executor.submit(busqueda_game, juego)
+        futuros = [executor.submit(tienda, juego) for tienda in tiendas]  # CAMBIO
 
-        # result() espera a que cada búsqueda termine y devuelve su resultado.
-        resultados_media_markt = futuro_media_markt.result()
-        resultados_amazon = futuro_amazon.result()
-        resultados_game = futuro_game.result()
+        for tienda, futuro in zip(tiendas, futuros):
+            try:
+                resultados += futuro.result()
+            except Exception as error:
+                print(f"[AVISO] Falló {tienda.__name__}: {error!r}")
 
-    return (
-        resultados_media_markt
-        + resultados_amazon
-        + resultados_game
-    )
+    return resultados  # igual que antes: devuelve solo la lista
 
 
 def main():
-    busquedas = {}
     juego = input("Introduce el nombre del juego (sin plataforma): ").strip()
-    try:
-        busquedas[juego] = buscar_en_tiendas(juego)
-        print(f"Búsqueda completada para: {juego}")
-    except Exception as error:
-        print(error)
-
+    busquedas = {juego: buscar_en_tiendas(juego)}
+    print(f"Búsqueda completada para: {juego}")
     print("\nResultados:")
     print(busquedas)
 
 
 if __name__ == "__main__":
     main()
-    print(time.time()-ini)
+    print(time.time() - ini)
