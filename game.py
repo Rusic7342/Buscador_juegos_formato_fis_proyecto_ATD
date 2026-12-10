@@ -125,8 +125,13 @@ def busqueda_game(name):
                 nombre_limpio = nombre_final
                 for p in plataformas_titulo:
                     nombre_limpio = nombre_limpio.replace(p, '')
-                
-                for palabra in nombre_limpio.split():
+
+                # Bloque IA
+                nombre_limpio = re.sub(r'\b(?:ps|playstation|xbox|switch|wii|nintendo|series)\W*\d+', ' ', nombre_limpio)
+                nombre_limpio = re.sub(r'\bseries\s+[xs]\b', ' ', nombre_limpio)
+                # Bloque IA
+
+                for palabra in re.findall(r'[a-z0-9]+', nombre_limpio):
                     numero_titulo = None
                     if palabra.isdigit():
                         numero_titulo = int(palabra)
